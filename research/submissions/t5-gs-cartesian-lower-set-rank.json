@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact native GS Hasse-matrix rank for arbitrary Cartesian lower-set constraints and monomials",
+  "claim": "For any field F, arbitrary sequences x,y of evaluation nodes (including repeated nodes), and finite coordinatewise lower sets R of sequential Cartesian Hasse conditions and C of monomials, the pinned CompPoly interpolationConstraintMatrixOnBasis has rank |R ∩ C| for every enumeration. At position (i,j), the x and y derivative orders count earlier occurrences of x_i and y_j. This includes nested list recovery sets with distinct nodes and Cartesian grids with uniform multiplicity (periodic repeated sequences). Tensor Newton products change the monomial basis by an invertible triangular matrix, then the repeated-node jets vanish before their indices and the diagonal values are nonzero. Every column outside R vanishes; the square submatrix on R ∩ C is nonsingular. Hence exact rank and nullity, not just a constraint-count bound.",
+  "novelty": "#4324 decomposes heterogeneous interpolation on a single graph with distinct abscissae. This extends to lower-set Cartesian point lists with arbitrary repeated coordinates and arbitrary lower monomial cuts using a different, tensor Newton triangular argument. It handles multiple symbols at each x and rank deficiency in full multiplicity grids, neither of which is a single graph. #3982 and #433 give monomial or constraint counts; #892 gives a univariate Hermite rank. Pinned matrix builder and get semantics are named directly. Searches of pq-theory and CompPoly PRs for Newton/Cartesian/Hasse/Ferrers interpolation and rank found no matching theorem; the related earlier graph proof is explicitly cited. Independent positive finite-field replay: 7,000 general repeated-node lower sets and 4,941 uniform-multiplicity grid cases, all exact.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4324",
+      "relationship": "Exact rank on single low-degree graphs; different kernel-slicing proof and non-Cartesian graph assumptions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/892",
+      "relationship": "Univariate Hermite jet rank; not bivariate lower-set rank."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3982",
+      "relationship": "Weighted monomial-basis count, not exact rank on nested Cartesian constraints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/433",
+      "relationship": "Uniform weighted interpolation budget, no exact Cartesian Hasse rank."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/Interpolation/Basic.lean",
+      "relationship": "Pinned native matrix and Hasse entry builder."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/PolynomialCorrectness.lean",
+      "relationship": "Pinned dense matrix get_ofFn theorem."
+    }
+  ],
+  "research_direction": "Summit T5: exact Guruswami-Sudan/list-recovery interpolation rank for Cartesian lower-set conditions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Repeated-node Newton polynomials provide a two-dimensional triangular change of columns; lower-set closure ensures all outside columns vanish. The exact square intersection is nonsingular, giving rank through two independent inequalities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-cartesian-lower-set-rank.json",
+    "reproduce": "Run pnp check research/submissions/t5-gs-cartesian-lower-set-rank.json --lean. Source includes an independent Python replay (11,941 positive cases)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived and formalized repeated-node tensor Newton rank, audited native matrix equality and independently replayed finite-field cases."
+  },
+  "limitations": "Both index sets must be coordinatewise lower sets and the Hasse orders must be the sequential repeated-node counts. This is an exact interpolation rank result for structured symbol lists, not a decoding algorithm or general list-size bound. It does not assert rank for arbitrary off-grid point sets, nor a new security bound or exploit."
+}
