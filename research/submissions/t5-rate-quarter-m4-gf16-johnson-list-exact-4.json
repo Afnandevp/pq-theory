@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: rate-1/4 binary RS Johnson list at m = 4 is exactly 4 = q/4 (GF(16) witness raising #4841's lower bound 3 to 4; m >= 5 open)",
+  "claim": "m4_gf16_johnson_list_witness. Merged #4841 proves, for rate-1/4 binary Reed-Solomon codes on the whole field F with |F| = q = 2^m (degree < q/4, Johnson radius 1/2, agreement at least q/2), a list upper bound q/4 and a lower bound 2^floor((m-1)/2) + [m even]; at m = 4 that lower bound is 3, and #4841 states the m = 4 value is 4 by an exhaustive computer check that is not part of its theorem, with m >= 5 open. This submission formalizes the missing m = 4 witness. The Lean statement is abstract: for every field F with Fintype.card F = 16 and CharP F 2 (so F is GF(16) up to isomorphism; the characteristic hypothesis is redundant given the cardinality and is kept to match the binary setting), there exist a word w : F -> F, four distinct coefficient rows c i (cubics, degree < 4), eight distinct points x i j for each i, and a bijection e : Fin 16 -> F, such that w (x i j) = c i 0 + c i 1 * x i j + c i 2 * (x i j)^2 + c i 3 * (x i j)^3 for all i, j. In #4841's setting this is RS(16, 4) at agreement 8 = q/2: one word with at least 4 codewords in its Johnson list. Combined with #4841's upper bound q/4 = 4, the m = 4 list size is exactly 4, raising the formalized lower bound from 3 to 4 = q/4 and closing the m = 4 case; m >= 5 remains open and no general-m improvement is claimed. Proof: the witness is built concretely in AdjoinRoot (X^4 + X + 1) over ZMod 2, where X^4 + X + 1 is proved irreducible in the proof (it divides X^16 - X and is coprime to X^2 - X and X^4 - X), so the quotient is the field GF(16); in the basis 1, t, t^2, t^3 (t the root, elements coded by their bit vector) the word is w = [0,0,0,0,0,0,0,0,15,10,3,1,1,5,9,13], the four cubics have coefficient codes [0,0,0,0], [0,2,3,1], [8,7,1,14], [4,12,7,7], and their agreement point codes are [0,1,2,3,4,5,6,7], [0,1,2,9,10,11,12,14], [1,4,6,8,9,11,13,15], [3,5,7,8,10,11,14,15]. The concrete witness is transported to an arbitrary F along FiniteField.ringEquivOfCardEq. The statement is a single let-free abstract existential (no self-definitions), Lean 4.36.0 compiles it clean locally against Mathlib with axioms propext, Classical.choice, Quot.sound only and no sorry; it uses set_option maxHeartbeats 400000. The witness was also verified numerically by exhaustive enumeration over GF(16): exactly these four cubics agree with w on at least 8 points. Honest scope: the value 4 at m = 4 was already stated in #4841 via an unformalized exhaustive check, so the new content is the formalized witness closing that stated limitation, not the first discovery of the value; the statement is existential over F rather than phrased with Code.Lambda, whose exact value 4 follows only in combination with #4841.",
+  "novelty": "Closes the explicit m = 4 limitation of merged #4841: its formalized lower bound at m = 4 is 3 and its exact value 4 rested on an exhaustive check outside the theorem. The formalized GF(16) witness raises the lower bound to 4 = q/4, matching #4841's upper bound, so m = 4 is exact inside Lean. Same bound-raising witness shape as credited #3794/#4248/#4834. No claim for m >= 5, where the gap between 2^floor((m-1)/2) + [m even] and q/4 remains open.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #4841: rate-1/4 binary RS Johnson lists, upper bound q/4 and lower bound 2^floor((m-1)/2) + [m even], m = 4 value 4 by exhaustive check not part of the theorem, m >= 5 open",
+      "relationship": "Anchor theorem: this witness supplies the formalized m = 4 lower bound 4 matching its upper bound q/4. Its statement, setting and exhaustive-check value are credited; no proof or code reused."
+    }
+  ],
+  "research_direction": "Summit T5 Johnson list size; closes #4841's m = 4 exhaustive-check limitation with a formalized GF(16) witness, exact value 4 = q/4.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #4841 contributors"
+        ],
+        "title": "rate-1/4 binary RS Johnson lists: upper bound q/4, lower bound 2^floor((m-1)/2) + [m even]",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4841",
+        "priority_evidence": "Merged 2026-12-31; limitation text (m = 4 value 4 by exhaustive check not part of theorem, m >= 5 open) verified from the merged claim record.",
+        "relationship": "Anchored merged theorem whose m = 4 limitation this witness closes."
+      }
+    ],
+    "discovery_basis": "Merged #4841 leaves m = 4 formally at lower bound 3 < 4 = q/4 upper bound, exact value resting on an unformalized exhaustive check. Exhaustive search over GF(16) = F2[t]/(t^4+t+1) found a word with exactly four cubics at agreement 8; formalized concretely in AdjoinRoot (X^4+X+1) over ZMod 2 with irreducibility proved in-proof, then transported to every characteristic-2 field of cardinality 16 via FiniteField.ringEquivOfCardEq. Verified numerically (full enumeration of 16^4 cubics) and by local Lean 4.36.0 compile, standard axioms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rate-quarter-m4-gf16-johnson-list-exact-4.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rate-quarter-m4-gf16-johnson-list-exact-4.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the m = 4 residual from merged #4841's stated limitation, searched GF(16) exhaustively for the agreement-8 word and its four cubics, and formalized the witness in Lean (abstract cardinality-16 characteristic-2 statement, concrete AdjoinRoot proof transported by ringEquivOfCardEq). Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "Only m = 4 is closed; m >= 5 remains open between the lower bound 2^floor((m-1)/2) + [m even] and q/4. The exact value 4 was already stated in #4841 by an unformalized exhaustive check, so this is a formalization of that witness, not a new value. The Lean statement is an abstract existential over fields of cardinality 16 in characteristic 2, not a Code.Lambda statement; exactness uses #4841's upper bound. Proof uses set_option maxHeartbeats 400000."
+}
