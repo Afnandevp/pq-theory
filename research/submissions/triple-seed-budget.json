@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "At most n(n−1)/5 close seeds for three agreements with constants, sharp on fifteen sites",
+  "claim": "For a dimension-one Reed–Solomon pencil u+zv with no three sites sharing (u,v), encode the pairs occurring once and twice by disjoint sets s,d. For any field and finite set Z of seeds each agreeing with some constant at three or more sites, 5|Z|+n ≤ n² where n=|s|+2|d|. Both clauses count the singleton and double classes by ArkLib Code.agree with the same constant at each seed. The second exhibits 42 such seeds on 15 sites over ZMod 223.",
+  "novelty": "Separate ordered singleton pairs, mixed pairs and ordered double pairs with weights 1,6,3. Each seed costs at least six and each distinct pair contributes at only one seed. The optimal balance can be realized by separating the twelve Hesse directions and thirty directions involving doubled points.",
+  "limitations": "Threshold three and constant codes only. Sharp at one length and field. No exact maximum for every length, general MCA error formula or milestone claimed.",
+  "research_direction": "Summit T5 small-field correlated agreement for dimension-one Reed–Solomon codes",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/98",
+      "relationship": "Best-distance analysis with twice the radius below length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2510",
+      "relationship": "Plateau for length at most three times agreement minus three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2773",
+      "relationship": "Second plateau requires agreement at least five."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3244",
+      "relationship": "Native MCA result in the second plateau. Here we count close seeds directly."
+    },
+    {
+      "reference": "https://mathworld.wolfram.com/HesseConfiguration.html",
+      "relationship": "Classical nine points and twelve triples used in the construction."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Classified the multiplicities permitted by failure of joint three-site agreement. Optimized the resulting pair count and searched projective images of the classical Hesse configuration with three extra doubled points. Lean checks the resulting coordinates and seeds."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/triple-seed-budget.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on TripleSeedBudget.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected scope. Codex developed the theorem and proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, comparison, proof and local checks"
+    }
+  }
+}
