@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 row-sampling CA error is 1 whenever m*mf >= n-k or mi+2k <= n, closing the #5154 packing window",
+  "claim": "Correlated-agreement error of the row-sampling generator for Reed-Solomon codes, anchored to pinned ProximityGap.caError and ReedSolomon.code (ArkLib@08dd9464). The seed is a uniform row index a in a nonempty row type with m rows, the coefficient vector is Pi.single a 1, so a fold combination is exactly the sampled row. For length n, dimension k, mf=floor(delta_f n), mi=floor(delta_i n), with mf,mi < n-k, the caError E satisfies: (1) Sum-decomposition regime: if n-k <= m*mf then E=1 exactly, with no packing condition mi+mf < n-k and no requirement m*mf <= n-1. A degree-k polynomial f with k roots on the domain is nonzero on exactly n-k points; partitioning that support into m pieces of size at most mf gives rows each mf-close to zero whose sum is f, and joint codewords would sum to a degree-<k polynomial agreeing with f on more than k points. (2) Agreement-cap regime: if mi < m*mf and mi+2k <= n then E=1 exactly. Disjoint x^k-truncated rows are each mf-close to zero; a nonzero joint codeword agrees with such a row in fewer than 2k positions (at most k roots of X^k-p on the support, fewer than k roots of p off it), so every joint codeword is zero and the agreement set avoids all m*mf > mi support points. (3) The support threshold is sharp: every nonzero degree-k polynomial is nonzero on at least n-k domain points, so no sum-decomposition into m support-mf pieces exists below m*mf = n-k. Together with merged #5154 this decides E=1 past the extraction threshold m*mf=mi except possibly in the strip m*mf < n-k, mi+mf >= n-k, mi+2k > n.",
+  "novelty": "Merged #5154 proved E=1 past the extraction threshold only in the packing window mi+mf < n-k and mi < m*mf <= n-1, with limitations verbatim: 'exact 1 past the threshold only in the packing window mi+mf<n-k, mi<m*mf<=n-1 (disjoint supports must fit in the nonzero domain points). Outside these windows only the endpoints, the (m-1)/m lower bound and the dichotomy E<=(m-1)/m or E=1 are claimed.' Its hardest step forces each joint codeword to zero separately, using more than k zeros outside one disjoint support, which is exactly what mi+mf < n-k buys and what fails outside the window. This record closes the outside-window region by two mechanisms absent from #5154. First, rows are not forced separately at all: the support of a degree-k polynomial is partitioned among the rows, the rows sum to that polynomial, and summing the joint codewords gives a degree-<k polynomial agreeing with it on more than k points, impossible; this covers every m*mf >= n-k, including supports that cannot fit disjointly and radii with mi+mf >= n-k, and clause (3) shows the n-k support threshold for this decomposition is exact. Second, in the regime mi+2k <= n a nonzero joint codeword is capped below 2k agreements with an x^k-truncated row by counting roots of p and of X^k-p separately, an agreement cap #5154 never uses. The caError stack infrastructure (combo_axis, close_of_agree, ca_ge_of_stack) and the disjoint-support construction inside clause (2) are adapted from #5154 with disclosure; the sum-decomposition, the agreement cap, the degree-k support sharpness and the resulting phase are new. Novelty sweep 2027-01-02: research tree contains only #5154's row-sampling slug; no open row-sampling or sum-decomposition rival in the newest open pq-theory PRs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5154",
+      "relationship": "Merged: row-sampling caError exact (m-1)/m in the extraction regime and exact 1 only in the packing window mi+mf<n-k, mi<m*mf<=n-1; its limitations leave the outside-window region undecided. This record decides that region in the regimes m*mf>=n-k and mi+2k<=n by sum-decomposition and an agreement cap; stack infrastructure adapted with disclosure."
+    },
+    {
+      "reference": "ArkLib upstream ProximityGap.caError and ReedSolomon.code (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure; upstream defines caError for arbitrary generators but does not evaluate the row-sampling generator outside the packing window."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon correlated agreement, row-sampling generator caError exact phase",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5154 closing its stated outside-packing-window limitation. The sum-decomposition witness (partition the n-k support points of a degree-k polynomial into m pieces of size at most mf; joint codewords sum to a degree-<k polynomial agreeing with it on >k points) and the 2k agreement cap for x^k-truncated rows were derived from the limitation and checked against the parameter regimes #5154 left open, including m*mf>n-1 and mi+mf>=n-k."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-row-sampling-ca-sum-decomposition-phase.json",
+    "reproduce": "Run pnp check research/submissions/t5-row-sampling-ca-sum-decomposition-phase.json for static checks, then compile the artifact imports plus source with Lean 4.36.0 -DwarningAsError=true; axioms are propext, Classical.choice, Quot.sound and aesop/grind probes on the root statement fail."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: caError stack infrastructure and disjoint-support construction adapted from merged #5154, disclosed in novelty; pinned ArkLib declarations. Ours: sum-decomposition regime m*mf>=n-k, agreement-cap regime mi+2k<=n, degree-k support sharpness, and the formalisation."
+  },
+  "limitations": "Only the row-sampling generator, radii through their floors mf, mi < n-k. The strip m*mf < n-k with mi+mf >= n-k and mi+2k > n is not decided here and can depend on the field. No protocol-level proximity-gap constant is claimed."
+}
