@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 independent-generator CA exact: (floor((mi+1)/(mi+1-mf))*(q-1)+1)/q^2, 1 iff mi<mf, 1/q iff mi>=2mf",
+  "claim": "Correlated-agreement error of the pinned independent generator (seed is the weight vector itself, two rows) for Reed-Solomon codes, anchored to ProximityGap.caError, CoreDefinitions.independentGenerator and ReedSolomon.code (ArkLib@08dd9464). For length n, dimension k, q=|F|, mf=floor(delta_f n), mi=floor(delta_i n), in the regime 3*mf<=n-k, mi+mf<=n-k, mi<n-k, the caError E satisfies: (1) Exact interior value: if mf<=mi then E=(D*(q-1)+1)/q^2 with D=floor((mi+1)/(mi+1-mf)), the number of bad seed lines through the origin. (2) Cliff: if mi<mf then E=1 exactly. (3) Zero-evading separation: if mf<=mi then E=1/q iff mi>=2*mf, so E strictly exceeds the zero-evading supremum 1/q exactly in the interior regime mf<=mi<2*mf. (4) If mf<=mi then E<1. Upper bound: bad seeds form lines through the origin; extracting row codewords from two bad directions gives an error matrix supported on M, |M|>=mi+1, and each bad direction is orthogonal to at least |M|-mf error vectors, so D*(|M|-mf)<=|M|. Construction: mi+1 coordinates whose error vectors are perpendicular to D chosen directions, each repeated at least mi+1-mf times (one-direction case by a degree-k monomial row).",
+  "novelty": "Merged #5082 identifies caError of an arbitrary generator with the zero-evading supremum only in the extraction regime m*mf<=mi and states verbatim: 'No exact value in the interior regime m*mf>mi is claimed.' Its hardest step is bad-seed hyperplane collapse: spanning bad seeds extract all rows on an agreement set of size at least n-m*mf. That step gives nothing when mi<2*mf for two rows. This record closes the interior regime for the independent generator with a different obstacle: direction multiplicity. Bad seeds are a union of lines; two bad directions extract an error matrix whose support M has |M|>=mi+1, each bad direction annihilates at least |M|-mf of the error vectors, and counting multiplicities caps the number of bad directions at floor((mi+1)/(mi+1-mf)). The bound is attained by packing mi+1 error vectors perpendicular to that many directions with multiplicity at least mi+1-mf each; disjoint-support errors give only two directions and miss the exact value for mf>=2. The cliff E=1 for mi<mf and the exact separation threshold mi=2*mf against the zero-evading value 1/q are included. Novelty 2027-01-02: research-tree slug search independent/ca-error/zero-evading and title scan of 617 recent open/closed PRs found no independent-generator caError value; the independent generator was previously evaluated only for mcaError and zero evasion.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5082",
+      "relationship": "Merged: caError of an arbitrary generator equals the zero-evading supremum in the extraction regime m*mf<=mi; its limitations claim no exact value in the interior regime m*mf>mi. This record gives the exact interior value for the independent generator with two rows, plus the mi<mf cliff and the mi=2*mf separation threshold."
+    },
+    {
+      "reference": "ArkLib upstream ProximityGap.caError, CoreDefinitions.independentGenerator and ReedSolomon.code (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors; upstream defines the independent generator and its zero-evading error 1/q but does not evaluate its caError in the interior regime."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon correlated agreement), independent generator interior regime.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5082 closing its stated interior-regime limitation for the independent generator with two rows. The direction-multiplicity count (bad seeds are lines through the origin; two bad directions extract an error matrix supported on M with |M|>=mi+1; each bad direction annihilates at least |M|-mf error vectors) and the perpendicular packing construction were derived from the limitation and checked by brute force on small fields (q=3,k=0,mf=mi=1 gives bad count 5=2*(q-1)+1)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-independent-generator-ca-exact-interior-frontier.json",
+    "reproduce": "Run pnp check on this submission, then compile artifact imports plus source with Lean 4.36.0 -DwarningAsError=true; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: pinned ArkLib caError/independentGenerator/ReedSolomon definitions. Ours: exact interior value, direction-multiplicity upper bound, perpendicular packing construction, cliff and separation threshold, and the formalisation."
+  },
+  "limitations": "Two rows and the independent generator only; regime 3*mf<=n-k, mi+mf<=n-k, mi<n-k (unique-decoding margin), radii through their floors. No exact value is claimed for more rows, other generators, or beyond the margin, where the direction-multiplicity count need not cap the bad lines."
+}
