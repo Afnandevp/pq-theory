@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed-profile Lambda >= 3 at every depth s >= 2 and every m >= 2: skipped-monomial code on three mu_m cosets, sharp vs #4358 at m = 2 and s <= 2",
+  "claim": "Printed-profile sufficiency with list size 3 at every interleaving depth s >= 2 and every m >= 2, from a skipped-monomial code. Root PrintedEveryM.result (Lean 4.36.0, pinned ArkLib 08dd9464, import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign, one dependency: credited #3582), stated over CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate with the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (1 outside) and radius (1-R)/2, verbatim as in #4358 and #4516.\nTheorem. Let F be a field with an element zeta of multiplicative order m >= 2 (orderOf zeta = m) that is infinite or has at least n elements. Let s >= 1 and n >= max(3m, (m-1)(s+1)+2). Then some C <= (Fin n -> Fin s -> F) has alphabetRate C = R = (n-2m)/n, is a subspace design for the printed profile, and has Lambda(C, (1-R)/2) >= 3.\nCode. Take n points containing three cosets b_k*mu_m (b_0 = 1, B_k = b_k^m distinct and nonzero). The base code C_1 <= F^n is cut out by the rows x^e, e in {0,...,2m-2} and e = 2m: the monomial x^(2m-1) is skipped. C is its s-fold interleaving (every column in C_1).\nProof (all formalized). (1) Rows with distinct exponents below |T| are independent on any point set T (root count), so dim C_1 = n-2m, and an a-dimensional subcode supported on T has a + min(|T|, 2m-1) <= |T|, and a + 2m <= |T| when |T| >= 2m+1. So supports have size >= 2m at a = 1 and >= 2m + a at a >= 2. (2) Over F^1, sum_i dim(A cap ker_i) <= n*a - |supp A|, and the printed bound at level r >= a follows from a*s*(n-2m) >= (n*a - a - 2m)(s-a+1) for 2 <= a <= s. At a = 2 this is exactly n >= (m-1)(s+1)+2. For all a the difference equals (a-1)a*N + (a-2)(a-1)(m-2)(s+1) + (a-2)^2*s + 2(a-2)(a-1) with N = n-1-(m(s+1)-s) >= 0. (3) #3582's subspace_design_interleaving_invariant lifts the design from C_1 to C with the same profile. (4) The words B_1B_2*x on b_0*mu_m with -B_2*x on b_1*mu_m (resp. -B_1*x on b_2*mu_m), zero elsewhere, lie in C_1: the sum of x^(e+1) over b*mu_m is m*b^(e+1) if m | e+1 and 0 otherwise, and the only multiple of m among the e+1 is m (2m is the skipped one). In column 0 they and 0 are three codewords within m positions of the word B_1B_2*x on b_0*mu_m.\nSharpness (prose, with credited #4358: Lambda >= 3 at this rate forces m(s+3) <= 2n and 3m <= n). Over these fields, a printed design with Lambda >= 3 at rate (n-2m)/n exists iff n >= max(6, s+3) at m = 2 (every s), and iff n >= 3m at s <= 2 (every m). For m, s >= 3 our length is at most (m-2)(s-1)/2 above #4358's bound. Examples: finite fields of order q = 1 mod m with q >= n, every algebraically closed field of characteristic not dividing m, Q(zeta_m).",
+  "novelty": "Gaps closed, verbatim from credited records: #4590 'whether printed subspace designs of rate (n-2m)/n with Lambda>=3 exist for m>=3 remains open' (also in #4758); #4947 'It does not determine existence ... for s >= 2, for n > 9, or for m >= 4'; #4516 'the general-m sufficiency (Lambda >= 3 when m(s+3) <= 2n at rate (n-2m)/n) ... remain open, as in #4358'; #4358 'Necessary only: sufficiency ... not formalised'. All are answered (at s = 1 concurrently by open #5017) for every m >= 2 and every s on n >= max(3m, (m-1)(s+1)+2), over fields with an element of order m and at least n elements.\nNew: (a) sufficiency at every depth s >= 2, via the design inequality for every 2 <= a <= s with an explicit nonnegative certificate, then #3582 for the interleaving. Not a corollary of any s = 1 result: #3582 transfers only a base code that already satisfies the s-level profile at every r <= s; here that is d_a >= 2m + a with certificate (2); (b) a code not used before in this lane, the skipped-monomial parity code on three cosets of mu_m, with list words from geometric sums over the cosets; (c) with #4358, an iff for every s at m = 2 and for every m at s <= 2.\nConcurrent work: open PR #5017 (pyggie, filed hours earlier, not yet judged) proves the s = 1 case for every m >= 2 with a different code (polynomial evaluation on three fibres of x -> x^m) and #4358 for the converse. Our s = 1 case overlaps it. The new content here is s >= 2. Earlier instances: #4758 (m = 2, n = 6, s <= 3, every field) and #4947 (m = 3, n = 9, s = 1, characteristic 0 or >= 7) are special cases on our fields only.\nSearch 1 Jan 2027: gh search over all states (printed, subspace design Lambda, list size 3, rate (n-2m)/n, m(s+3), sufficiency, skipped monomial, Roth-Lempel, interleaving-invariant, #4358, #4590, #4758, #4947) and the newest 40 PRs listed directly (#4981-#5020). Only #5017 gives general-m sufficiency, at s = 1. No PR treats s >= 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3582 (credited, misaka-eth): subspace designs are interleaving-invariant, root SubspaceDesignInterleave.subspace_design_interleaving_invariant",
+      "relationship": "Declared dependency. Part (a) lifts the base design from C_1 <= F^n to its s-fold interleaving with the same profile; we transport Fin (s*1) to Fin s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358 (credited, halihalibt): at rate (n-2m)/n, printed-profile Lambda >= 3 forces m(s+3) <= 2n and 3m <= n",
+      "relationship": "Necessity. This record is sufficiency on n >= max(3m, (m-1)(s+1)+2), which meets #4358's bound for every s at m = 2 and every m at s <= 2 (prose iff). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4516 (credited, inescz-cyber): printed-profile sufficiency at m = 1, kernel code with Lambda = n - 2 for s <= 2n - 3",
+      "relationship": "The m = 1 case. Its open general-m sufficiency is answered here for every m >= 2 on the stated range and fields. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4590 (credited): finite-field sphere-packing obstruction to printed designs of rate (n-2m)/n for m >= 2",
+      "relationship": "Its open question (existence for m >= 3 over infinite or large finite fields) is answered positively for every m on the stated range. Consistent with its bound since |F| >= n. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4758 (credited, cruzlxyz): binary m = 2, s = 1 threshold n <= 8 and an m = 2, n = 6, s <= 3 realization over every field",
+      "relationship": "Its n = 6 realization is a special case of ours over fields with char not 2 and at least 6 elements; it also covers fields we do not. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4947 (credited, cruzlxyz): Lambda >= 3 at m = 3, n = 9, s = 1 over characteristic 0 or >= 7",
+      "relationship": "A special case of ours over fields with an element of order 3; it also covers fields without one (e.g. Q). Its open s >= 2, n > 9, m >= 4 are answered on our fields. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5017 (open, not judged, pyggie): s = 1 printed-profile Lambda >= 3 threshold 3m <= n for every m >= 2",
+      "relationship": "Concurrent, different code (polynomial evaluation on three fibres). Our s = 1 case overlaps it; our new content is s >= 2. Not used."
+    },
+    {
+      "reference": "R. M. Roth and A. Lempel, On MDS codes via Cauchy matrices, IEEE Trans. Inform. Theory 35(6), 1989",
+      "relationship": "Background for codes defined by skipped-monomial parity rows (Roth-Lempel type); our code is of this kind, with its design profile and list words proved here."
+    }
+  ],
+  "research_direction": "Summit T5: list sizes of subspace-design codes at the unique-decoding radius (printed profile sufficiency)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A limitation scout read the printed-profile lane (#4358, #4516, #4590, #4758, #4947) and checked the skipped-monomial construction in Python: exact ranks and generalized weights over GF(p) for m <= 5, the explicit words for m <= 8, and the interleaved design exhaustively at small parameters, with a negative control at m = s = 3, n = 9."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-profile-every-m.json",
+    "reproduce": "Run pnp check research/submissions/printed-profile-every-m.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at pinned ArkLib 08dd9464; dependency pr-3582-8a03a50b7265-4040b06c7caa). Selected theorem PrintedEveryM.result; rendered statement 13,358 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3582-8a03a50b7265-4040b06c7caa",
+      "use": "interleave_design applies B_e4a42269ca68783fa155f32dfe7a090b4b4e7da0f2f85985123693d1c0ac66a8.SubspaceDesignInterleave.subspace_design_interleaving_invariant (part a) with base alphabet 1 and factor s to the skipped-monomial code, then transports Fin (s*1) to Fin s.",
+      "importance": "Lifts the printed design from the base code over F^1 to its s-fold interleaving with the same profile; this is how every depth s >= 2 is reached without a separate design proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the interleaving invariance #3582 (misaka-eth), the necessity result #4358, the m = 1 case #4516, the instances #4758 and #4947, the obstruction #4590, and Roth-Lempel-type codes as background. Ours: the choice of the skipped-monomial code on three cosets for this question, its support bounds and design inequality with the explicit certificate, the coset list words, and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Range: n >= max(3m, (m-1)(s+1)+2). For m, s >= 3 this is up to (m-2)(s-1)/2 above #4358's necessary bound m(s+3) <= 2n, so the exact threshold there stays open. By #3582 (b) and the generalized Singleton bound d_2 <= 2m+2 for the base code, no s-fold interleaving of a code over F^1 can go lower (prose, not formalized), so closing it needs codes that are not interleavings. Fields: an element of multiplicative order exactly m (written orderOf zeta = m, i.e. a primitive m-th root of unity) and at least n elements, or infinite. Not covered: F_q with q not 1 mod m, Q and R when m >= 3, characteristic dividing m; there #4947 (m = 3, n = 9) and #4758 (m = 2, n = 6) remain the only instances. The root proves Lambda >= 3, not its exact value. The iff statements with #4358 are prose, not Lean conjuncts. Rate exactly (n-2m)/n. The s = 1 case overlaps open #5017. Not an enrolled milestone."
+}
