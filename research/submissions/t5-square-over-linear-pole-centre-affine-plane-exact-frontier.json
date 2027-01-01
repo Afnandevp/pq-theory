@@ -1,0 +1,56 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Selected the uncovered square-over-linear pole centre by duplicate search, stated the resonant-slope exact agreement formulas with maximum classification, wrote the Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "SquareOverLinearFrontier.t5_square_over_linear_pole_centre_affine_plane_exact_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every affine word d*x+e*y+f on F x F, the exact agreement count A with the square-over-linear pole centre w(x,y)=x^2/y (field division, so w=0 on the pole row y=0), with q, A, r existential over baseline operations with defining equations stated once, r counting resonant slopes t with t^2-d*t-e=0: r<=2, and r=2 iff some resonant slope t has 2*t-d!=0; if f!=0 then A=q-r+(0 if d=0 else 1); if f=0 then A=r*(q-1)+(q if d=0 else 1); hence A<=3q-2, with A=3q-2 iff f=0, d=0 and r=2.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-square-over-linear-pole-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-square-over-linear-pole-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Only the square-over-linear pole centre x^2/y against the affine plane code on the full grid F x F: other numerator/denominator degrees, higher-degree codes, rectangular grids and a census over all affine words are not classified. Which values of r occur depends on whether t^2-d*t-e splits with distinct roots; the formulas are exact in terms of r for every finite field. Not a general bivariate proximity or MCA theorem.",
+  "novelty": "Searched 2027-01-01: pq-theory research 1612cb67 (1384 submission records) contains no square-over-linear pole centre x^2/y against the affine plane code (slug free; code search for square-over-linear, quadratic-over-linear and x^2/y each 0 hits; the affine-plane centres are cubic-over-quadratic pole, cubic-twist, hyperbola, shear-cubic, square-linear and symmetric Laurent families); 206 open PRs contain no square-over-linear affine-plane centre (the only affine-plane title is a diagonal-pole square centre y/(x+y)^2). New step: on slope fibres t=x/y the centre is t^2*y, resonance is the quadratic t^2-d*t-e=0 depending on the word coefficients d,e, the f!=0 regime gives one point per non-resonant slope while f=0 gives full resonant fibres, and the maximum 3q-2 is attained iff f=d=0 and r=2.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-symmetric-laurent-centre-affine-plane-exact-frontier (PR #5071, merged and credited 150 points)",
+      "relationship": "Laurent centre x/y+y/x vs affine plane: slope-constant reciprocal value t+t^-1, single resonant slope d*t+e=0, maximum 4q-3. Here a homogeneous degree-one pole centre x^2/y with slope value t^2*y, quadratic resonance t^2-d*t-e=0 in the word coefficients, f=0/f!=0 dichotomy and maximum 3q-2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier",
+      "relationship": "Polynomial centre x^2*y vs affine plane: resonant columns are roots of x^2=b. Here the centre is rational x^2/y with a pole row y=0, resonance is in slope coordinates t=x/y, and non-resonant slopes contribute exactly one point when f!=0 and none when f=0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research t5-cubic-over-quadratic-pole-centre-affine-plane-frontier",
+      "relationship": "Cubic-over-quadratic pole centre vs affine plane, with a pole cone from the quadratic denominator. Here the denominator is the single linear factor y, the centre is homogeneous of degree one, and the governing resonance is the quadratic t^2-d*t-e=0 with r<=2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier",
+      "relationship": "Product centre x*y vs affine plane: two-value spectrum {q-1,2q-1}, resonance c+a*b=0 on a vertical line. Here resonance is a set of at most two slopes, the exact count splits on f=0 versus f!=0, and the maximum is 3q-2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-shear-cubic-centre-affine-plane-exact-frontier",
+      "relationship": "Shear centre x+y^3 vs affine plane: spectrum {0,q,2q,3q} from depressed cubic roots. Here the centre is rational and slope-homogeneous, the governing equation is quadratic in the slope, and full fibres occur only in the f=0 resonant regime."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research t5-cubic-twist-centre-affine-plane-exact-frontier",
+      "relationship": "Cubic twist centre vs affine plane with cubic fibre equations. Here each slope fibre is linear in y after clearing the pole, so fibre counts are 0, 1 or q-1 exactly, controlled by the quadratic resonance count r."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Refill of the pq-theory slot on 2027-01-01 after PR #5071 (symmetric Laurent centre) merged and credited 150 points (total 13000): new substantively different family, the square-over-linear pole centre x^2/y, selected by duplicate search over pq-theory research 1612cb67 (1384 submissions; slug free, code search square-over-linear/quadratic-over-linear/x^2/y 0 hits, affine-plane centres are cubic-over-quadratic pole, cubic-twist, hyperbola, shear-cubic, square-linear, symmetric Laurent) plus 206 open PRs (no square-over-linear affine-plane centre). Portal ethpq runs are at ceiling, so this is for research points toward the 1M GEN pool (total 13000). Slope fibres t=x/y carry centre value t^2*y; resonance t^2-d*t-e=0 with r<=2 and r=2 iff a resonant slope has 2*t-d!=0; exact formulas split on f!=0 (A=q-r+(0 if d=0 else 1)) and f=0 (A=r*(q-1)+(q if d=0 else 1)); maximum 3q-2 iff f=d=0 and r=2. Root over baseline operations, q/A/r existential with defining equations once; proof by pole-row/slope-fibre split, linear fibre counts, quadratic root bound.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 bivariate proximity: square-over-linear pole centre x^2/y vs affine plane code, exact resonant-slope frontier",
+  "schema_version": 3,
+  "title": "Summit T5: square-over-linear pole centre x^2/y vs affine plane exact frontier, resonant-slope formulas (formal)"
+}
