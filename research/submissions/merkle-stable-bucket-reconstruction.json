@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Merkle checkpoints preserve every batch opening with stable address indexing and a sharp inspection budget",
+  "claim": "For any VCVio multi-extractability checkpoint, build a Std.HashMap from its cumulative log by traversing the log in reverse and prepending to each address bucket. The proof identifies every bucket with stable filtering and charges exactly N lookups and N inserts in the builder accumulator for N entries. Evaluating the indexed treeWithProg with treeAtImpl gives Checkpoint.extractedTree. All selectors, values and proofs in Checkpoint.extractedOpening are preserved. For a skeleton with L leaves, let S sum, over log occurrences, the number of internal positions with that address. IsChargeBound holds at S times the inspection price plus (2L − 1) times the node price increased by one lookup. If internal addresses are injective, S ≤ N. When every internal address has a nonempty bucket, this reconstruction bound is the least valid universal charge over abstract replies. The output equalities and upper bound require neither coverage nor injectivity.",
+  "novelty": "VCVio treeAtProg and #5156 scan the full log at each reached internal position. Here an actual index feeds a different resolver. The proof preserves first-match order even with duplicate addresses and labels. An occurrence-by-occurrence conservation argument counts the typed internal positions that can inspect each record, keeping the multiplicity when keys coincide. This replaces the (L − 1)N inspection allowance by at most N under injective addressing. For the converse, a continuation lemma forces the last response in every nonempty bucket to be the first positive one. Threading the accumulated charge through both subtrees proves sharpness against arbitrary program replies without assuming their realizability by treeAtImpl. An empty parent bucket can hide descendant buckets, which is why the converse has a coverage premise.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5156",
+      "relationship": "Closest comparison. Characterizes the full-log treeAtProg charge. The indexed resolver here changes which entries are inspected, preserves the native batch output and has a different sharpness condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+      "relationship": "Characterizes destabilization after extending a log. We hold the log fixed and preserve each checkpoint opening under a different search implementation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2595",
+      "relationship": "Resolver stability for Merkle recovery. Stable indexing preserves first-match behavior directly, including repeated keys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2422",
+      "relationship": "Ordered resolver selection. The present result connects an executable bucket construction with the free program and its charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5129",
+      "relationship": "Addresses agreement and localization for batch openings. Here the complete extracted batch is preserved for every selector."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+      "relationship": "Pinned primitive requests, treeWithProg, public full-log erasure and the original cost bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Stateful.lean#L70-L98",
+      "relationship": "Native checkpoint API, including the exact opening used in stateful multi-extractability."
+    }
+  ],
+  "research_direction": "Summit T1, VCVio multi-extractable Merkle checkpoints. Preserve every extracted batch opening while bounding reconstruction work.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+        "title": "Running time of the Merkle transcript extractor",
+        "authors": [
+          "Devon Tuma"
+        ],
+        "relationship": "Uses the upstream program, its operation model and full-log erasure theorem. The proof develops an indexed refinement and a separate cost argument.",
+        "priority_evidence": "Pinned VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5156",
+        "title": "Exact worst-case charge of VCVio Merkle extractor treeAtProg for every skeleton, log and price list",
+        "authors": [
+          "bumreyden-cmyk"
+        ],
+        "relationship": "Prior public full-log result compared for scope and sharpness. No research proof imported. The bucket-dependent continuation lower bound is proved here.",
+        "priority_evidence": "Public PR opened January 1, 2027, head b5526d2984e0ffef9099001a3fb395a0444e7e8c."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+        "title": "One appended entry destabilizes Merkle checkpoints iff it resolves a reached unresolved node",
+        "authors": [
+          "lijiayu4445"
+        ],
+        "relationship": "Related checkpoint analysis. Our theorem preserves the original cumulative transcript and changes the search program.",
+        "priority_evidence": "Credited pr-4437-eff855944683-9fbb301d83df."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned Merkle extractor, cost and stateful checkpoint modules, the theory evidence index, merged research records and open PRs. Searched for treeAtProg, address indexing, stable resolver order, batch extraction and budgets. Compared #5156 and related checkpoint work. This bounded review cannot exclude parallel work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-stable-bucket-reconstruction.json",
+    "reproduce": "Run pnp check research/submissions/merkle-stable-bucket-reconstruction.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check IndexedCheckpoint.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Used Codex to implement the stable index, prove equivalence to the full-log program, count address multiplicities, and prove the matching abstract budget lower bound with nonempty buckets. Only the pinned libraries are imported."
+  },
+  "limitations": "The result concerns reconstruction at one cumulative checkpoint. It does not establish the full multi-extractability milestone or a new probability bound. IsChargeBound ranges over abstract replies. Deterministic inspection may stop earlier. The builder explicitly counts map operations. Repricing each vertex reserves one lookup even for leaves and unknown nodes. Reversal, allocation, hashing, map internals, proof generation and the cost of maintaining an index across checkpoints are excluded. No wall-clock speedup is claimed."
+}
