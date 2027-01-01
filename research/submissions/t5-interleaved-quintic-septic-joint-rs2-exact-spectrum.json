@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved quintic-septic (x^5,x^7) vs RS(q,2)^2 exact joint spectrum capped at three, with antipodal and ratio classification (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives the exact joint agreement of the interleaved Reed-Solomon code RS(q,2)^2 against the received pair (x^5,x^7). Writing k for the number of positions x at which a pair of affine lines a+b*x, c+d*x jointly meets (x^5,x^7): (1) every line pair has k<=3; (2) in odd characteristic, for every t!=0 the lines t^4*x and t^6*x meet the centre at exactly {0,t,-t}, so the cap is sharp; (3) in characteristic two, no size-three agreement set contains 0; (4) in odd characteristic, a size-three agreement set contains 0 iff the lines are of that antipodal form, and the agreement set is then exactly {0,t,-t}; (5) three distinct nonzero points x,y,z are exactly the agreement set of some line pair iff the pairwise sums are nonzero and x^5*(x+z)=y^5*(y+z), x^5*(x+y)=z^5*(y+z), y^5*(x+y)=z^5*(x+z); (6) writing C_i for the number of line pairs with k=i, C_0+C_1+C_2+C_3=q^4, C_1+2*C_2+3*C_3=q^3 and 2*C_2+6*C_3=q*(q-1).",
+  "novelty": "Summit T5 interleaved Reed-Solomon joint agreement for the unused centre (x^5,x^7). At a joint position w the identity w^7=w^2*w^5 forces the cubic b*w^3+a*w^2-d*w-c=0. Three roots determine the slope by b*(x+y+z)+a=0, and a fourth root forces two positions to coincide, so k<=3 in every characteristic. The bound is sharp: odd characteristic realises every antipodal triple {0,t,-t}. Characteristic two is different, because -t=t, and the same fourth- and sixth-power comparison shows that a size-three set cannot contain 0. Zero-free triples are classified by an iff: after the cubic sum relation, x^5=-b*(y+z), and eliminating b produces the three fifth-power ratio equations; conversely those equations reconstruct the unique line pair and the cap excludes every further position. The classification is field-sensitive: besides the antipodal family, some fields carry extra zero-free triples (for example F_31 has 45 size-three pairs, of which 15 are antipodal), while F_2 and F_4 have none. Census moments follow because each position lies on exactly q^2 line pairs and two distinct positions determine exactly one line pair. Brute-force census checked the six claims on every prime field of size at most 31 and on F_4 and F_8.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #5061 (merged), interleaved quartic-septic (x^4,x^7) vs RS(q,2)^2; PR #4994 (merged), interleaved cubic-septic (x^3,x^7)",
+      "relationship": "Nearest septic-row neighbours. #5061 uses w^7=w^3*w^4 and obtains a gap: joint agreement is never exactly three, and four occurs only with a cube root of unity. #4994 uses the cubic row and has a characteristic-two list explosion. The present centre pairs the quintic with the septic, so the obstruction is the cubic b*w^3+a*w^2-d*w-c, the cap is three with no gap, and characteristic two removes only the zero point from size-three sets. Neither neighbour states this cap, the antipodal classification, or the fifth-power ratio criterion."
+    },
+    {
+      "reference": "pq-theory PR #5137 (open), interleaved quintic-nonic (x^5,x^9); PR #5133 (open), interleaved quartic-sextic (x^4,x^6); PR #5107 (merged), three-row centre (x^4,x^5,x^7) vs RS(q,2)^3",
+      "relationship": "#5137 and #5133 are the currently open two-row neighbours and are different exponent pairs, with a gap at four and a flat-line reduction respectively. #5107 adds the quartic row and caps joint agreement at two. Dropping that row leaves the two-row centre treated here, whose frontier is three. No claim of those submissions is repeated."
+    },
+    {
+      "reference": "pq-theory PR #5029 (merged), consecutive interleaved centre (x^4,x^5); PR #4904 (merged), interleaved cubic-quintic (x^3,x^5)",
+      "relationship": "Consecutive exponents and the cubic-quintic antipodal classification are already credited. The pair (x^5,x^7) is neither consecutive nor a cubic-row pair, and the zero-free extremals are governed by fifth-power ratios rather than by a pure antipodal or root-of-unity condition."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (interleaved RS joint agreement)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Duplicate sweep of the pq-theory ledger and of open interleaved pull requests, including #5133 and #5137, found no submission for the two-row centre (x^5,x^7). The candidate was selected because the septic-quintic identity produces a cubic obstruction whose three-root classification splits by characteristic, and because a direct census showed the cap, the antipodal family, the characteristic-two exclusion of zero, and the ratio criterion on prime fields through F_31 and on F_4 and F_8."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-quintic-septic-joint-rs2-exact-spectrum.json",
+    "reproduce": "Bundle imports Mathlib tactic, finite-field, Finset cardinality and finite-sum modules only; theorem Contribution.result. The proof is written for Lean 4.36.0 against the pinned Mathlib closure and uses only the standard axioms. Local compilation is left to the pinned checker. The statement is a six-part conjunction of cardinality bounds, an attainment iff, and moment identities, none of which is a one-step unfolding."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Cubic obstruction and cap at three for the interleaved centre (x^5,x^7); odd-characteristic antipodal attainment and classification of size-three sets through zero; characteristic-two exclusion of zero; iff classification of zero-free triples by fifth-power ratios; first and second moment census; Lean formalization."
+  },
+  "limitations": "Full domain F and dimension two only, for the single centre (x^5,x^7). The formal statement classifies zero-free size-three sets by the ratio equations and does not give a closed form for C_3. Extra zero-free triples occur on some fields and are absent on others; that field dependence is recorded by the iff, not by a separate splitting criterion. No protocol-level proximity-gap constant is claimed."
+}
