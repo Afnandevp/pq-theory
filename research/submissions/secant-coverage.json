@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A cross-seed coverage bound for Reed–Solomon three-agreement lists",
+  "claim": "Over an odd field of size q take a polynomial p of degree 3 ≤ d < q with q−d+1 nonzero in the field. For each t use the word p(y)+t y² and the list of affine decoders matching at least three sites. At any seed b take any set R of sites matched by no listed decoder. Independently at any site a take any set S of seeds whose lists miss a. Then 2|R| ≤ d, |S| + d ≤ q and 2|R| + |S| ≤ q.",
+  "novelty": "Completing secant slopes recovers the derivative at every uncovered pivot. Pairwise tangent identities force double contact with one quadratic across a whole uncovered set. At an independent pivot a nonvanishing moment coefficient charges the same reduced degree against the number of missing seeds. The two slices need no common uncovered point.",
+  "limitations": "Full field, dimension two and quadratic perturbations only. No sharpness, unrestricted correlated agreement bound or milestone claimed.",
+  "research_direction": "Summit T5 Reed–Solomon list coverage and small-field thresholds",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Controls aggregate collinear triples from above. The present lower coverage guarantee counts coordinates and seeds missed by all three-hit lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1721",
+      "relationship": "Quadratic centre census. Here all centres have reduced degree at least three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3120",
+      "relationship": "Missing global slopes. Here a permutation is forced at an uncovered pivot and its penultimate moment coefficient bounds seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4206",
+      "relationship": "Quadratic graph geometry. The residual here is nonzero and contact multiplicities bound coverage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4910",
+      "relationship": "Earlier author result on scattered words. No reflection or additive structure used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4917",
+      "relationship": "Earlier author result on complementary half-lists. No cover or parent pair assumed."
+    },
+    {
+      "reference": "https://cdm.ucalgary.ca/article/download/62767/46838",
+      "relationship": "Classical internal nuclei and conic geometry. The pair product uses the Segre tangent method."
+    },
+    {
+      "reference": "https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/article/number-of-permutation-polynomials-of-the-form-fx-cx-over-a-finite-field/560F63A4A48F8137B6992669BACD4088",
+      "relationship": "Permutation shift bounds and classical power-sum background. No improvement to general shift bounds claimed."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from local agreement coverage using classical tangent products and power sums. No prior research bundles or candidate-specific constructions used."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/secant-coverage.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on SecantCoverage.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected scope. Codex developed the theorem and proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, comparison, proof and local checks"
+    }
+  }
+}
