@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: three-row centre (u, xu, x^2 u) agreement above two forces zero lines; consecutive monomial cap two for every m, exact census",
+  "claim": "Selected theorem MultiplyCentre.result (Lean 4.36.0, pinned Mathlib closure; no dependencies; axioms propext, Classical.choice, Quot.sound; no sorry). The statement names only Mathlib declarations (Nat.card, Fintype.card) with bound variables u and m and two explicit let-bound agreement predicates P and Q defined inline in the statement; no candidate-defined constants. For every finite field F with q elements: (1) Dichotomy for an arbitrary centre: for every function u : F -> F and every three affine lines a+bx, c+dx, e+fx, if the three-row centre (u(x), x*u(x), x^2*u(x)) agrees with the lines at three distinct positions x, y, z, then all six coefficients are zero and the agreement set is exactly the zero set of u. (2) Consecutive monomials: for every m, the centre (x^m, x^(m+1), x^(m+2)) against RS(q,2)^3 has joint agreement at most two, and agreement two forces the agreement set to be exactly a pair {x,y} with x != y. (3) Sharpness with uniqueness: for every pair x != y there is exactly one line triple whose agreement set is exactly {x,y}. (4) Exact census: writing C_i for the number of line triples with joint agreement i, C_0 + C_1 + C_2 = q^6, C_1 + 2*C_2 = q^4 and 2*C_2 = q*(q-1), for every m and every characteristic. This closes the limitation merged #5062 stated today, that the analogous cap for general consecutive triples (m, m+1, m+2) with m >= 4 was brute-force verified for prime q <= 23 but not part of the formal statement; here every m is formal, with the same census and uniqueness.",
+  "novelty": "Merged #5062 (today) proved the cap, uniqueness and census for the single triple (3,4,5), with limitations verbatim: 'specific consecutive triple (3,4,5) only; the analogous cap for general consecutive triples (m,m+1,m+2), m>=4, is brute-force verified for prime q<=23 but is not part of the formal statement.' This record closes that limitation for every m and proves the mechanism behind it: the three rows are (u, xu, x^2 u) with u = x^m, and for an arbitrary centre u three joint agreement positions force both quadratics b t^2 + (a-d) t - c and d t^2 + (c-f) t - e to vanish at three distinct points, hence all line coefficients vanish and agreement is exactly the zero set of u. That dichotomy is absent from #5062, whose obstruction is the simultaneous vanishing of the complete homogeneous sums h1 = h2 = h3 = 0 for (3,4,5); no two-row result implies the three-row cap, since dropping a row leaves merged pairs with joint frontier three or four. The census double-count (first two moments) is adapted from #5062 with disclosure, generalised from (3,4,5) to (m,m+1,m+2); no dependency is declared. Novelty check 2027-01-01: the research-branch submission tree (1371 slugs) contains no multiply-centre or general consecutive-triple slug, only #5062 itself and the unrelated Jo26 three-rows mcaError bound; the 100 newest open PRs contain no three-row or consecutive-monomial title and no open PR by this account in pq-theory.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5062",
+      "relationship": "Merged today: three-row (x^3,x^4,x^5) cap two, uniqueness and census, with the general consecutive triple (m,m+1,m+2), m>=4, left as brute-force-only in its limitations. This record closes that limitation for every m via the arbitrary-centre (u,xu,x^2u) dichotomy; its census moment counting is adapted with disclosure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5061",
+      "relationship": "Merged today: two-row interleaved quartic-septic (x^4,x^7) joint spectrum, frontier four with gap at three. Two rows only; the third row is what forces the cap to two here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5029",
+      "relationship": "Merged: two-row consecutive pair (x^4,x^5) joint spectrum with gap at three. Dropping any row of the present triple leaves a pair of this kind with frontier above two."
+    }
+  ],
+  "research_direction": "Summit T5: interleaved Reed-Solomon proximity, exact joint agreement spectra for monomial centres",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5062, whose stated limitation was that the analogous cap for general consecutive triples (m,m+1,m+2), m>=4, was brute-force verified for prime q<=23 but not formal. Fresh novelty sweep 2027-01-01 over open, merged and closed pq-theory PRs (multiply, consecutive monomial, three-row): no multiply-centre (u,xu,x^2u) dichotomy or general consecutive-monomial cap found; nearest neighbours are two-row interleaved spectra and #5062 itself. Cap brute-force verified for q in {2,3,5,7,11,13}, m 0..14 before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-three-row-multiply-centre-dichotomy-consecutive-monomial-cap.json",
+    "reproduce": "Run pnp check research/submissions/t5-three-row-multiply-centre-dichotomy-consecutive-monomial-cap.json for static checks, then compile the artifact imports plus source with Lean 4.36.0 -DwarningAsError=true; axioms are propext, Classical.choice, Quot.sound and grind/aesop/omega/simp_all probes on the root statement all fail."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: the (3,4,5) cap/census statement shape and census moment counting adapted from merged #5062 (weels007), disclosed in novelty; Mathlib. Ours: the arbitrary-centre (u,xu,x^2u) dichotomy, the every-m consecutive monomial cap with uniqueness and census, and the formalisation."
+  },
+  "limitations": "Full domain F and dimension two per row. The dichotomy classifies agreement above two for centres of the exact form (u, xu, x^2 u); centres whose rows are not related by multiplication by x, punctured domains and higher dimension per row are not treated. Census is stated as exact moment relations, from which C_2 = q*(q-1)/2 follows."
+}
