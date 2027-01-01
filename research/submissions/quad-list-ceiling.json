@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A sharp five-halves length bound for four Reed–Solomon list-recovery solutions in characteristic other than two",
+  "claim": "Let the field satisfy 2 ≠ 0. On n distinct evaluation sites suppose 0,a,b,c are distinct polynomials of degree at most d and each site i admits a symbol yᵢ with all four values in {0,yᵢ}. Then 2n ≤ 5d. At equality the evaluations of a and b have ArkLib Code.agree exactly d. The second conjunct supplies ten sites over ZMod 17 and such a triple of degree at most four, attaining the bound.",
+  "novelty": "At a balanced split the ordinary pair count is smallest, but two complementary pair sums coincide. Charging both kinds of equality sharpens 3d to 5d/2. An identical pair sum forces a two-polynomial zero cover. Pairwise products of three quadratics give the extremal example.",
+  "limitations": "Zero errors, list width at most two, normalized first solution zero. Sharp universal coefficient witnessed at d=4 only. No claim of attainment at every degree, exact list size, or milestone.",
+  "research_direction": "Summit T5 Reed–Solomon list size under zero-error list recovery",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2852",
+      "relationship": "Two polynomial parents at length 2d, odd d. Arbitrary site lists here need no covering pair."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3091",
+      "relationship": "Even degree at the two-parent boundary. A third solution under two parents requires length at most 2d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3544",
+      "relationship": "Characterizes four-fibre domains for more than four solutions with polynomial parents. Here the question is how long arbitrary lists can support four solutions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1404",
+      "relationship": "Pair-counting background. Pair agreements alone give length at most 3d."
+    },
+    {
+      "reference": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX-RANDOM.2025.53",
+      "relationship": "Linear-code list recovery context. This theorem concerns a fixed four solutions and zero errors."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a weighted collision inequality from the multiplicity patterns of four symbols. For the witness use A=u²−v², B=2uv, C=3(u²+v²) at u=2x+1, v=x and take pair sums of BC, AC, AB. The proof checks the expanded coefficients."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quad-list-ceiling.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on QuadListCeiling.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected scope. Codex developed the theorem and proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, comparison, proof and local checks"
+    }
+  }
+}
