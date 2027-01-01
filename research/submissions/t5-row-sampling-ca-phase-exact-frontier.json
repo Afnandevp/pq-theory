@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 row-sampling CA exact frontier: (m-1)/m extraction phase, 1 past packing",
+  "claim": "Correlated-agreement error of the row-sampling generator for Reed-Solomon codes on the T5 ladder (RS proximity gaps and correlated agreement), anchored to pinned ProximityGap.caError and ReedSolomon.code (ArkLib@08dd9464). The seed is a uniform row index a in a nonempty row type l with m=|l|, the coefficient vector is Pi.single a 1, so a fold combination is exactly the sampled row u a. For length n, dimension k, mf=floor(delta_f n), mi=floor(delta_i n), E for this caError: (1) mi>=n-k implies E=0. (2) mi<n-k<=mf implies E=1 exactly. (3) mi,mf<n-k implies (m-1)/m<=E, witnessed by one x^k row among zero rows. (4) In the extraction regime m*mf<=mi, E<=(m-1)/m: if every row were fold-close, intersecting the m agreement sets gives joint agreement of size at least n-m*mf>=n-mi. (5) Hence in the extraction regime with mi,mf<n-k, E=(m-1)/m exactly. (6) Past the threshold, if mi+mf<n-k, mi<m*mf and m*mf<=n-1, then E=1 exactly: rows carrying disjoint mf-sized error supports inside the nonzero domain points are each fold-close, yet any joint agreement set forces every row codeword to vanish on more than k points outside its support, hence to be zero, contradicting the supports. (7) Always E<=(m-1)/m or E=1: row-sampling probabilities are multiples of 1/m. The extraction threshold m*mf=mi is therefore sharp for row sampling.",
+  "novelty": "Credited neighbours evaluate affine-line, tensor, affine-space, curve and multilinear generators, and identify arbitrary-generator caError with the zero-evading supremum in the extraction regime m*mf<=mi (#5082). None evaluates the row-sampling generator, whose fold combination is a single sampled row, and none shows the extraction threshold is sharp. The new obstacle is error-support packing: past m*mf>mi, disjoint mf-sized supports let every row be individually fold-close while joint agreement would force each approximating codeword to vanish on more than k points off its support and hence be zero, contradicting the nonzero support values, so E jumps from exactly (m-1)/m in the extraction regime to exactly 1. Deleting the #5082 identification leaves both the row-sampling value and this packing obstruction.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ProximityGap.caError and ReedSolomon.code (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure. Upstream defines caError for arbitrary generators but never evaluates the row-sampling generator Pi.single a 1 or its extraction/packing phase transition."
+    },
+    {
+      "reference": "pq-theory arbitrary-generator zero-evading identification (credited #5082, laneW)",
+      "relationship": "Identifies caError of every generator with the zero-evading supremum when m*mf<=mi. This bundle evaluates the row-sampling generator explicitly as (m-1)/m there and proves sharpness past the threshold: disjoint error supports force E=1 in the packing window, which #5082 does not imply."
+    },
+    {
+      "reference": "pq-theory tensor-line CA cross-seed (credited #5063) and RS two-radius epsCa phase (credited #4827)",
+      "relationship": "Specific coefficient generators (tensor of lines, affine line) with exact phases. Row sampling has atomic coefficient vectors Pi.single a 1, a discrete 1/m probability lattice and the dichotomy E<=(m-1)/m or E=1; no line/tensor value is claimed."
+    },
+    {
+      "reference": "pq-theory affine-space caError exact (credited #3158) and covering-label instability (credited #5033)",
+      "relationship": "Different generator (affine space) and different ladder rung (T1 instability). Neither bounds row-sampling caError nor packs disjoint row error supports against joint agreement."
+    }
+  ],
+  "research_direction": "T5 RS correlated agreement: row-sampling generator caError exact phase",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib caError and ReedSolomon.code declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ProximityGap.caError and ReedSolomon.code are the anchors; the row-sampling phase transition is new.",
+        "title": "ArkLib Coding Theory Proximity Gap Errors"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slugs 405 fresh grep row-sampling/axis/coordinate-generator 0 (extraction only t5-deep-fri-path-extraction/wotsc-tagged-extraction different). Bricks ethpq.org/bricks.json 2027-01-01T10:13Z pq-theory 1368: row sampling/row-sampling/coordinate generator/axis generator/extraction regime/error support 0, Pi.single 5 none caError, packing 7 different disclosed. GitHub complete: slug 0, Pi.single caError 0, disjoint error supports caError 0, extraction caError only #5082 merged disclosed, row sampling caError 1 (#4207 tensor different), coordinate generator caError 4 different titles. Ladder T5 RS correlated agreement; claim carries caError of Pi.single row sampling. pnp-tools-569772d check syntax-pass: est 165B, evidence 27013/65536, source 23637B, bundle 24348B, reachableDefinitions []. Canonical semantics render 20490B<32768 (method reproduces credited laneW 23264), statementNodes 2181, ownConsts 0. Serialized distinct type 3635/total 28747, type+value distinct 33117 over 41 Contribution decls (credited laneW same method type 3716, all 33790). 7 parts, triviality probe 0/7, manual 0, automation expected 0/7. Assembled lean --trust=0 rc0, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-row-sampling-ca-phase-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-row-sampling-ca-phase-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact row-sampling caError phase for Reed-Solomon codes: (m-1)/m in the extraction regime m*mf<=mi, exact 1 past the threshold in the packing window via disjoint error supports, exact 0/1 endpoints, and the dichotomy E<=(m-1)/m or E=1. Anchored to pinned caError/ReedSolomon.code. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact value (m-1)/m only in the extraction regime m*mf<=mi with mi,mf<n-k; exact 1 past the threshold only in the packing window mi+mf<n-k, mi<m*mf<=n-1 (disjoint supports must fit in the nonzero domain points). Outside these windows only the endpoints, the (m-1)/m lower bound and the dichotomy E<=(m-1)/m or E=1 are claimed. Radii enter only through their floors mf, mi."
+}
