@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact worst-case charge of VCVio Merkle extractor treeAtProg for every skeleton, log and price list (formal)",
+  "claim": "For every price list p, query view, skeleton, address key, query log, root label and budget B, the pinned VCVio Merkle transcript extractor program treeAtProg fits in budget B under p.charge if and only if (leafCount-1)*log.length*p.inspect + (2*leafCount-1)*p.node <= B. The same conjunction characterizes its two component programs exactly: childrenProg fits iff log.length*p.inspect <= B, and unknownTreeProg fits iff (2*leafCount-1)*p.node <= B. So the upstream running-time bound is the exact worst-case charge frontier for every instance: no smaller budget fits any skeleton, log or price list, including zero prices and empty logs.",
+  "novelty": "Pinned VCVio ExtractorCost proves only the one-sided upper bound treeAtProg_isChargeBound, and its component bounds childrenProg_isChargeBound and unknownTreeProg_isChargeBound are private. VCVioTest checks sharpness for a single instance only (four-leaf skeleton, two-entry log, prices inspect=1/node=2, bound 20 does not fit in 19). This proves the matching lower bound universally: the all-miss branch charges the full log search, the hit-on-the-last-entry branch at every internal vertex attains the full extractor charge, and the empty-log case is charged through the unknown-tree build. Novelty search 2027-01-02: GitHub code search in MuncleUscles/pq-theory for treeAtProg, ExtractorCost, treeAtProg_isChargeBound, childrenProg and unknownTreeProg each returned 0 hits, and PR search for treeAtProg returned 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+      "relationship": "Defines treeAtProg, childrenProg, unknownTreeProg, TreeAtPrices.charge and proves the upper bound treeAtProg_isChargeBound; component bounds are private and no lower bound or exact iff is stated. This adds the exact frontier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVioTest/MerkleTreeExtractability.lean",
+      "relationship": "Single sharpness example: four-leaf skeleton, two-entry log, prices 1/2, bound 20 attained and 19 does not fit. This generalizes that one instance to every skeleton, log and price list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2816",
+      "relationship": "Merged precedent exact-frontier characterization for VCVio Merkle treeLog length; different program and quantity (query-log length, not extractor charge)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5098",
+      "relationship": "Merged precedent exact iff characterization on the T1 Merkle extractor ladder (OrderedResolver.resolvePair); different component."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS/QROM Merkle transcript extraction: exact concrete running-time frontier of the pinned VCVio extractor program treeAtProg.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/ExtractorCost.lean",
+        "title": "VCVio ExtractorCost.lean",
+        "authors": [
+          "Devon Tuma",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines the extractor programs and price list anchored directly in PqtTreeAtCharge.result, and proves the upper-bound direction generalized here to an exact iff.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Exact spent-parameter characterizations of childrenProg (all-miss branch) and unknownTreeProg (one node request per vertex), an exact-cost sequencing lemma for the extractor interface, an upper bound for treeWithProg from a resolver upper bound, and a lower bound extracting the hit-on-the-last-entry branch (nonempty log) or all-miss unknown-tree branch (empty log) at every internal vertex. Novelty: 2027-01-02 GitHub code search in MuncleUscles/pq-theory, queries treeAtProg / ExtractorCost / treeAtProg_isChargeBound / childrenProg / unknownTreeProg, each 0 hits; PR search treeAtProg 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-treeatprog-exact-charge-frontier.json",
+    "reproduce": "open-agent check research/submissions/t1-treeatprog-exact-charge-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3Ad2D0B6098e4f5e23D0366D27203cf0003B92FA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtTreeAtCharge.result with zero candidate-defined constants in its public statement; private lemmas exact_bind, seq_exact, childrenProg_exact, unknownTreeProg_exact, treeWithProg_upper, childrenProg_bind_none, childrenProg_bind_some and treeAtProg_lower. Compiled locally with Lean 4.36.0 against pinned VCVio@27feb655, axioms propext/Classical.choice/Quot.sound, no sorry."
+  },
+  "limitations": "Characterizes charge only at the ExtractorCost accounting boundary: log walking and address/label projection outside inspect/node requests are free there, exactly as upstream. It does not bound handler or machine cost below that boundary, and does not by itself prove any QROM security statement."
+}
