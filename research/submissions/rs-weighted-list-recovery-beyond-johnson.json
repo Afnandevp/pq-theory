@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon list recovery beyond weighted Johnson with unequal contact orders",
+  "claim": "At distinct evaluation sites over a field F, give each listed site-symbol pair a positive integer weight at most W. Pairs are distinct, sites may be absent, and N is the sum of all weights. Let L be all words of ReedSolomon.code of dimension parameter D+1 whose matching pairs have total weight at least S. Assume D >= 2, M <= u, S > D*W and characteristic zero or greater than max(D,M). If the sum of firstOrderRankCount(w,M) over the entries is less than firstOrderDimensionCount(D,S,1,M,u), then L is finite and (S-D*W)|L| <= V*(N-D*W) + H*(S-D*W), with natural subtraction. Here V is firstOrderCurveFiberStageOne(D+1,u,M,2D-3) and H is ordinaryDegreeEnvelope(u,M). The theorem needs no finite alphabet or supplied interpolation certificate.",
+  "novelty": "The same weight serves two different purposes. Before specialization it prescribes a local order in one common interpolation space. After specialization it counts copies of a Taylor agreement cut. Any D*W+1 such copies select at least D+1 distinct pairs. A reconstruction satisfying them forces the selected sites to be distinct, even for jets outside the original family. This gives the sharp incidence ratio without assuming an embedding of all copies.\n\nFor example, take n=10r, D=4r, r>=1, weights 15 and 10 at each site, W=15, S=112r, M=3 and u=27. The rank sum is 5780r and the dimension is 5840r+154. The bound is (1104r-375)*95/26+126 < 404n, although S^2=12544r^2 is below D times the sum of squared weights, 13000r^2. Even the aggregate ordered-pair test permits counts (8t,6t,t,t) at each site for 16t candidates, with the last two symbols unscored. The mean score is 112.5r and 102t^2-16t ordered coincidences per row fit the budget (4/10)*16t*(16t-1). These are count profiles, not claimed codewords. To get two actual words, take zero and a polynomial with exactly 4r evaluation roots. At each root give the symbol 0 a weight of 10. Elsewhere list both values and give each word the higher weight on 3r sites. Both score 115r.",
+  "research_direction": "Summit T5.2, finite Reed-Solomon list recovery beyond the weighted Johnson threshold",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/rs-soft-list-optimal-pair-budget.json",
+      "relationship": "Optimizes the aggregate ordered-pair bound for rational symbol scores. The count profiles above explain why pair information alone does not give this list bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/rs-anchor-soft-list.json",
+      "relationship": "Uses reference polynomials and prices to refine the pair budget. Here one differential equation is built from the scored pairs alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/t5-separant-chain-stage-sum-capacity-list.json",
+      "relationship": "Sums separant stages for agreement with a single word. The present proof uses a regular factor and one order-zero tail for a table of alternatives."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/rs-soft-decision-list-frontier-exact.json",
+      "relationship": "Bounds the score sum by pairwise agreement under equal weight totals per site. Neither equal totals nor equal symbol weights are required here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/rs-list-recovery-moment-packing-frontier.json",
+      "relationship": "Counts hard-list hits through factorial moments and packing for unequal widths. The present criterion distinguishes different rewards within a site."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/t5-frs-total-list-budget-entropy-recovery.json",
+      "relationship": "Uses affine rank and entropy for folded blocks under a total list budget. This result concerns ordinary scalar evaluations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/FirstOrder/Squarefree/TailBound.lean#L645-L691",
+      "relationship": "Supplies the mixed-volume-plus-tail bound structure for a single received word. Here unequal-order interpolation and repeated-cut uniqueness extend that argument to sparse weighted lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cff1e580fd1bc5aad31e7854412918eea6920e7b/reports/pr-4274-03996a79f332-9f6e900bc4cf.json",
+      "relationship": "Archived weighted Johnson and unique-decoding submission without differential interpolation. The present theorem goes beyond the weighted Johnson threshold."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/HiddenDerivative/Interpolation/FirstOrder/Interpolant.lean",
+        "title": "First-order hidden-derivative interpolation",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Provides the local rank estimate and common-order interpolation theorem reused across separate per-entry orders.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/Differential/TaylorChartIncidence.lean",
+        "title": "Taylor chart incidence",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Counts regular jets on an embedded domain, adapted here via direct capped hypersurface incidence and repeated-cut uniqueness.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Separating the order of contact from the number of Taylor cuts led to two thresholds: D+1 distinct matching entries for reconstruction and D*W+1 copies for incidence. The first-order interpolation, squarefree tail and incidence results used in the proof are from the pinned ArkLib library."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-weighted-list-recovery-beyond-johnson.json",
+    "reproduce": "Run pnp check research/submissions/rs-weighted-list-recovery-beyond-johnson.json --lean with the pinned Lean 4.36.0 verifier for WeightedListRecovery.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the unequal-order interpolation argument, repeated-cut uniqueness proof, codeword bound and numerical comparison with AI assistance."
+  },
+  "limitations": "The rank surplus and the characteristic restriction are sufficient conditions. If S exceeds N the list is empty, and M = u = 0 makes both bound terms zero. The result bounds list size, not decoding time, capacity or the best possible threshold. The numerical family and the pair-budget comparison illustrate the theorem and are not additional Lean conclusions."
+}
