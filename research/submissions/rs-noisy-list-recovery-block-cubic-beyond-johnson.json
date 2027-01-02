@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Noisy Reed-Solomon list recovery past the spherical cubic threshold via block covariance",
+  "claim": "Let D give n distinct evaluation points over any field. At each site i let S(i) be a finite list of at most w symbols. Take any finite set T of Reed-Solomon words of degree at most d, each hitting at least a of the lists, with a <= n. The hit sites may depend on the word. In real arithmetic put q = a/(n*w), r = a*(a-1)/(n*(n-1)*w^2), R = a-a*q, V = q*R-r*(a-a*w*q) and s = d-a*q. If 0 <= s and s^2 < V, then |T|*V*(V-s^2) <= (R-s)*(2*R*V+s*(R^2+V)). The coefficient of |T| is positive although the list-recovery Johnson denominator a^2-n*w*d is nonpositive.",
+  "novelty": "The cubic polynomial method is classical. The gain comes from retaining exactly a hits per word and computing the covariance for a uniform pattern of that size with one label per selected site. Two distinct slots in the same block cannot both occur, unlike slots at different sites. Subtracting this matrix from each centered tensor square leaves a Gram matrix with entries G^2-V, where G counts shared retained hits minus a*q. Weighted first-order differential list recovery instead assigns unequal contact orders to a sparse symbol table and uses Taylor interpolation. Here no interpolation rank surplus or characteristic bound is needed.\n\nFor any positive integer m, take n=400m^2, w=2, a=360m^2 and d=162m^2+8m. Then R=198m^2 and the centered spherical cubic threshold R^2/(2n-1) is below 50m^2. The squared excess is 64m^2, yet V=m^2*(81+324m^2/(400m^2-1)). Substitution gives an O(m^3) cap where even the spherical cubic fails. At m=1 the Johnson denominator is -6400 and the cap is floor(418976600/9269)=45201. Over the field of order 401, the constants 0 and 1 both qualify for lists {0,1} at 360 sites and {2,3} at the other 40.",
+  "limitations": "The excess s must be nonnegative with s^2 strictly below V. The example family gains order sqrt(n) in degree, not a fixed fraction of n. The theorem proves the parametric inequality, not sharpness, a decoding algorithm or a correlated agreement estimate. The numerical comparisons are substitutions, not additional formal conclusions. Unlike weighted first-order differential list recovery, this bound counts each hit once and uses only a common upper bound on list width. Lean defines division by zero to give zero. The strict variance test excludes zero hits, zero width and zero length. At length one the proof handles r=0 separately, though the combined strict variance and excess hypotheses exclude length one. The empty family is allowed.",
+  "research_direction": "Summit T5.2: finite list-size bounds beyond Johnson for ordinary Reed-Solomon list recovery with errors",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/d7b7e8ef5406f8e904f0dc23feda2847d445b394/ArkLib/Data/Finset/PairwiseIntersection.lean",
+      "relationship": "The pairwise Johnson inequality on the n*w slots stops bounding the list at s=0. The later function-image collision count still uses pair totals. It finds a site with many images rather than controlling the cubic sum over all pairs: https://github.com/Verified-zkEVM/ArkLib/blob/40252d7259ad989822fe19ef4fa5eae6845eafa6/ArkLib/Data/Finset/PairwiseIntersection.lean\nExact maxima over GF(11) concern a single received word at length eight and the Johnson boundary, not general noisy lists: https://github.com/MuncleUscles/pq-theory/blob/0e3400a328fabda736ea9ce3b64befdfda30f6c4/research/submissions/rs-gf11-johnson-boundary-exact-maxima.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/153169133a1d377757524e68c1d6d4a2cf971a24/research/submissions/rs-list-recovery-moment-packing-frontier.json",
+      "relationship": "Factorial moments count all messages over finite fields and give subset packing bounds. Here the moments concern overlaps of selected hits between candidates. The small-restriction theorem decides existence with errors, not the number of words: https://github.com/MuncleUscles/pq-theory/blob/094889e65c11b11f588e74ab21eea406e6d075c3/research/submissions/rs-list-recovery-with-errors-decided-on-l-k-e-e-1-points.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f1ed96b73796679c8524a18658b5e257f1cd2103/research/submissions/rs-soft-list-optimal-pair-budget.json",
+      "relationship": "Optimizes symbol scores under an aggregate pair budget. Anchor pricing also tracks agreements with reference polynomials. Neither condition is used here. The extra degree of the polynomial comes from tensoring each centered vector with its residual square. Anchor comparison: https://github.com/MuncleUscles/pq-theory/blob/acd7ecfa26cc566aa57ba66a2621ffacbfbc4da1/research/submissions/rs-anchor-soft-list.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a0f24c5032aa24837d9c31dae0d73b04d42886a5/research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json",
+      "relationship": "Shortening interleaved agreement sets recovers a positive Johnson denominator after fixing common matches. Here different candidates need not share a prescribed set of sites. The independent-generator result instead counts bad seeds for correlated agreement: https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/t5-independent-generator-ca-exact-interior-frontier.json\nThe WHIR analysis treats correlated agreement in the Johnson regime. This theorem bounds the list itself when the Johnson denominator is nonpositive: https://github.com/MuncleUscles/verified-ethereum/blob/c83f6f02b19561e5f7679ca8b7168b954890baa6/research/submissions/ve-whir-rs-proximity-list-decoding-qrom.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d8f86bbd9db772394df136495cbf6c951dd41743/research/submissions/folded-rs-list-recovery-johnson-exact.json",
+      "relationship": "Uses disjoint folded pairs and a second moment. No folding is assumed here. The noisy binary folded result uses low rank to obtain injectivity on clean positions, rather than subtracting a covariance: https://github.com/MuncleUscles/pq-theory/blob/6c756f2ff7c1ac6f9acbf71c8cb7f196e9c63501/research/submissions/t5-frs-noisy-binary-list-recovery-exact.json\nThe total-budget result also selects exactly a hits, but bounds folded lists via affine rank and entropy. Here each block is a single site with mutually exclusive labels: https://github.com/MuncleUscles/pq-theory/blob/cb925116bcbeef107b75dc1c4ffdc93ce1d91919/research/submissions/t5-frs-total-list-budget-entropy-recovery.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7304f050ac5872c349aca6e39727a7e9c1bf5129/research/submissions/t5-rs-two-parent-char2.json",
+      "relationship": "Two-parent lists admit sharp full-agreement bounds, as do prime-field line lists. Neither full agreement nor a parent or affine subfield line description of the lists is required here. Prime-field comparison: https://github.com/MuncleUscles/pq-theory/blob/5a703e99f8aab82b264f66a50a110f9ac238328b/research/submissions/t5-rs-prime-field-line-list-exact-maximum-every-prime.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d4c98f108dfb6dc4a83b8d09345d647603031d68/research/submissions/parity-grid-gap.json",
+      "relationship": "The parity grid gap assumes two parity symbols and no errors. The four-word bound for binary lists also requires full agreement. Here the number of misses can grow with length and the output bound varies with degree and width. Four-word comparison: https://github.com/MuncleUscles/pq-theory/blob/1eb1ededb743ed5002fcac2162cf158029f50ae2/research/submissions/quad-list-ceiling.json. The merged weighted differential list-recovery submission at https://github.com/MuncleUscles/pq-theory/blob/b10fc14e636342804dc2e5078260b4f19dc40a19/research/submissions/rs-weighted-list-recovery-beyond-johnson.json uses unequal symbol weights with first-order Taylor interpolation and characteristic/rank-surplus hypotheses, while ordinary Johnson-frontier list recovery provides no positive denominator in this negative-Johnson regime."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/85fc8dbbb610a3a4692582115a29448fef6263c7/ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges/SlotClosedForm.lean",
+      "relationship": "These slot counts concern first-order curve interpolation, not mutually exclusive choices at a site. The later curve theorem removes a field-size condition for mutual correlated agreement, rather than bounding the number of words meeting arbitrary lists: https://github.com/Verified-zkEVM/ArkLib/blob/f305cf0198033f9b3addfa3cb3f83dd7035476ac/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean"
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "Reed-Solomon codes and agreement",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem uses the evaluation code and its strict agreement bound for distinct words.",
+        "priority_evidence": "The pinned definitions and agreement lemma at lines 67 and 508 supply the degree convention and the sole code-specific estimate."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/Distance.lean",
+        "title": "Hamming agreement in ArkLib",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Every shared retained label yields a site of agreement in the original words.",
+        "priority_evidence": "The definition at line 177 counts the equal coordinates by a filtered cardinality. The proof embeds the common hits into this set."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability.lean",
+        "title": "Reed-Solomon list decodability",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The finite-sublist formulation works even over an infinite field. The single received word is replaced by arbitrary symbol lists.",
+        "priority_evidence": "The pinned finite-sublist lemma starts at line 47. A test of the single-word Johnson estimate appears at line 106 of https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ReedSolomon/ListDecodability.lean"
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean",
+        "title": "Pairwise intersection bounds for finite sets",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The natural comparison is the intersection bound applied to retained site-symbol slots. Its truncated denominator gives no cap in the range treated here. The bound persists in the later version at https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/Data/Finset/PairwiseIntersection.lean",
+        "priority_evidence": "The pinned inequality starts at line 54, with tests at lines 22 and 28 of https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/Finset/PairwiseIntersection.lean"
+      }
+    ],
+    "discovery_basis": "For each centered incidence vector, consider the sum over same-site pairs in its outer product as well as the diagonal and total sums. These three quantities determine the contraction with the block covariance. Subtracting that covariance from the tensor squares gives a residual Gram kernel. Its product with the original kernel supplies the cubic term, and a polynomial with a double root makes all off-diagonal contributions nonpositive."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-noisy-list-recovery-block-cubic-beyond-johnson.json",
+    "reproduce": "Run pnp check research/submissions/rs-noisy-list-recovery-block-cubic-beyond-johnson.json --lean with the pinned Lean 4.36.0 verifier on result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the block covariance bound, formalized the proof in Lean and checked the separating family with AI assistance."
+  }
+}
