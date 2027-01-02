@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp rank tails for WHIR sample blocks and all extremal Reed-Solomon message subspaces",
+  "claim": "Let E be a WHIR product encoding of length k = 2^c over a finite field of size q >= k with decidable equality. Fix an r-dimensional message subspace V, a finite set L whose pairwise differences lie in V, and any set A of k-r field points. Count ordered blocks of s full-field draws with replacement, using the weights of the block of OutOfDomainSample.ofProductEncoding E. For 1 <= t <= r, let C(L) count blocks where some answer occurs on more than q^(t-1) members of L. Let T(V) count blocks where at least q^t members of V give the zero answer. Let H count blocks with at most r-t distinct points outside A. Then C(L) <= T(V) <= H. Equality T(V) = H holds exactly when s+t <= r or V consists of all messages vanishing on some fixed k-r points. The full list of messages vanishing on A has C = H for every s and 1 <= t <= r. When s+t = r+1, H equals q^s minus the falling factorial of q-k+r of length s. At t = 1, C(L) counts precisely the blocks on which two distinct candidates agree, even when the shared answer is chosen after the draw.",
+  "novelty": "The bound replaces a sum over pairs by sharp stochastic domination of the residual dimension. The one-step common-zero bound is classical. For a residual space of dimension t, at most k-t heads preserve it. Above t every head works. This yields T_(s+1)(t) <= (k-t) T_s(t) + (q-k+t) T_s(t+1), with equality for evaluation kernels. Because q-k+t is positive, equality at a single nontrivial tail forces equality at the top threshold with at least one draw left. That count is a power of the common-zero count, forcing the original space to be a full kernel.\n\nFor example, take k = 16 over F_257, r = s = 2 and t = 1. In the domain of 128 nonzero squares choose 14 points A and let P be their monic locator. Take the 32 polynomials P(X)(aX-a^2) for a in {0,...,15} or {16,32,...,256}. They span the two-dimensional kernel. Distinct indices have sums covering the field, so a pair agrees at any prescribed point outside A as well as on A. Exactly 7243 of 66049 blocks collide, versus a pair bound of 111600. A word zero on A can grant each polynomial three further matches on disjoint triples. This gives a sublist with agreement at least 17 where the Johnson condition fails since 17^2 < 128*15.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean#L123-L137",
+      "relationship": "The WHIR list bound charges choose(|L|,2) times the block pair bound. We count the same collision event at t = 1 and control all larger answer fibres using a subspace fixed before the draw. Archived rejected report https://github.com/MuncleUscles/pq-theory/blob/56167c6f4bfa5f8edfe6b5496420e8c1f4b02780/reports/pr-465-a3c20f88bf70-cc5fc79f967a.json characterizes pair-event disjointness rather than residual-space rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/56167c6f4bfa5f8edfe6b5496420e8c1f4b02780/reports/pr-468-e240cfdeffbc-c041ef037502.json",
+      "relationship": "Archived rejected report on textbook Reed-Solomon generalized weights and extremal subcodes. The new necessity statement recovers vanishing spaces from equality at any single threshold with s+t > r across repeated independent sampling, even when residual space dimension drops."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5ba30390f8009b62e0783a1d303cf1c16568ff62/research/submissions/whir-single-seed-frs-subspace-recovery.json",
+      "relationship": "This result derives a span bound from local folded constraints and controls exterior geometric blocks from one seed. We take an affine dimension bound as input and solve the independent full-field sampling problem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2d47eda662747d699c185bcefbe813615af26fb0/research/submissions/t5-whir-list-free-johnson-ood.json",
+      "relationship": "The Johnson incidence estimate controls a whole decoding ball under a strict agreement condition. Here the list need not come from a word, and the sharp bound uses its difference space instead of agreement with a centre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b88bf23171ff294c7ce85b7546c241b46af00294/research/submissions/t5-stir-subfield-ood-orbit-law.json",
+      "relationship": "STIR counts unions of Galois orbits of exterior points for subfield data. Here a fixed set of common zeros gives the worst occupancy law among all subspaces of the same dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/56167c6f4bfa5f8edfe6b5496420e8c1f4b02780/reports/pr-4763-6c0f00e80017-1cd8e2537a76.json",
+      "relationship": "Archived rejected report substituting parameters into pairwiseJohnsonListBound for fixed-answer residual rows. We instead count draws admitting a large fibre without fixing the answer in advance, obtaining sharp rank-tail domination. Archived rejected report https://github.com/MuncleUscles/pq-theory/blob/56167c6f4bfa5f8edfe6b5496420e8c1f4b02780/reports/pr-4039-0c03248293e4-75b7bf48338b.json uses Cartesian-power counting rather than the adjacent-threshold recurrence."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/ProductEncoding.lean#L243-L263",
+      "relationship": "The product encoder has Reed-Solomon range. Reindexing it on the sampled points gives the kernel dimension used in the transition counts, without any size condition on the original evaluation domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/021c1ef32d1ba394c79b058f121d8eb3b6625162/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Credited arbitrary-list OOD disambiguation bounding the same collision event at t = 1 through pairs, without residual rank-tail domination or extremal-subspace classification."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon list disambiguation by independent WHIR block evaluations.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We translated each answer fibre into the zero fibre of the difference space. Splitting a block into one point and a shorter tuple exposed a recurrence on adjacent rank thresholds. Tracking equality backwards through its positive coefficient reduced the converse to the common zeros of the original space. The same recurrence gives the falling factorial at the first nontrivial block length. Discovery searched pinned ArkLib WHIR sampling modules and pq-theory submissions, without exhausting all non-subspace decoding-ball geometries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-ood-block-rank-tail.json",
+    "reproduce": "Run pnp check research/submissions/whir-ood-block-rank-tail.json --lean with the pq-theory Lean 4.36.0 verifier to check theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the rank-tail comparison, formalized the equality classification and checked the numerical example with AI assistance."
+  },
+  "limitations": "The list and its containing affine space are fixed before the block. The theorem does not bound the affine dimension of an entire decoding ball. The numerical example is a sublist, not a formalized bound on that ball. Equality classifies subspaces for the residual count, not sparse lists. For s+t <= r, including the empty block, the residual bound counts every tuple. The result covers independent full-field draws, not exterior-only sampling or end-to-end WHIR soundness. When s > 0 and t = r = k the bounds give H = T = C = 0, and when |L| <= q^(t-1) we have C = 0."
+}
