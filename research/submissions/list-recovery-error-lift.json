@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: extremal zero-error RS list-recovery configurations lift to e errors; (q^(m-1)+1, q-1, q^(m-2)-1) needs all q^m points of every m-dim F_q-space",
+  "claim": "Selected theorem LiftQ.result (Lean 4.36.0, Mathlib only, the six imports of credited #5055; one dependency, #5055, whose root ListErr.result is cited in the first conjunct; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations; as in #5055, cons is a bound predicate fixed by hcons: cons k e L S means that some polynomial of degree < k takes a value of the list L x at every x in S except at most e of them (list recovery with e errors; e = 0 is zero-error list recovery, #5031's setting).\n(A) Lifting lemma. Let D0 ⊆ F have k0 l + 1 points (k0, l >= 1) with lists L0 of size <= l such that every proper subset of D0 satisfies cons k0 0 L0 and D0 does not. Let g in F[X] have degree <= e + 1 and D be finite with g(D) ⊆ D0 and exactly e + 1 points of D over each point of D0. Put k = (k0 - 1)(e + 1) + 1. Then l(k + e) + e + 1 points decide cons k e on every domain (#5055 (1)), |D| = l(k + e) + e + 1, and with the lists L0(g(x)) every proper subset of D satisfies cons k e and D does not. So every zero-error attainment of #5031's number k0 l + 1 yields an attainment of #5055's number with e errors, whenever a map with full fibres onto D0 exists.\n(B) Family. Let K be a finite field with q elements, F a field with an algebra map K → F, m >= 2, and D ⊆ F closed under addition and under multiplication by K with q^m elements (an m-dimensional F_q-subspace). For (k, l, e) = (q^(m-1) + 1, q - 1, q^(m-2) - 1), q^m points decide on every domain, and some lists of size <= q - 1 on D need all q^m points. Instances: (10, 2, 2) on F_27 and on every 3-dimensional F_3-subspace of F_81 or F_3(t); (17, 3, 3) on F_64; (26, 4, 4) on F_125; (28, 2, 8) on 81 points. At m = 2 (e = 0), (q + 1, q - 1) needs all q^2 points of every F_q-plane of every field strictly containing F_q (theorem plane_case derives this zero-error form from result).\nProof of (A). For y in D0 take P_y of degree < k0 meeting every list of D0 minus y; it misses L0(y). Then P_y(g(X)) has degree <= (k0 - 1)(e + 1) < k and misses exactly the fibre over y. The miss sets are the fibres, e + 1 points each, partitioning D, which is the hypothesis of #5055's criterion ListErr.witness; |D| = (k0 l + 1)(e + 1).\nProof of (B). In a K-basis a, b, u_1, ..., u_(m-2) of D let V be the span of the u_s and g_V = prod over v in V of (X - v), the subspace polynomial (degree q^(m-2) = e + 1; additive by a degree count, K-linear, zero set V). With A = g_V(a), A⁻¹ g_V maps D onto the plane {i + j w : i, j in F_q}, w = g_V(b)/A not in F_q, with the cosets of V as fibres. On the plane: fits P_c(x) = Q(x) - Q(x - c) for the anisotropic form Q(i, j) = i^2 + i j + δ j^2 read through the degree-q coordinate extractors (w^q X - w X^q)/(w^q - w) and (X^q - X)/(w^q - w); lists Q(x) - F_q^*. (A) with k0 = q + 1, l = q - 1 finishes.",
+  "novelty": "New: the first unconditional attainments of #5055's bound with e >= 1 and (k - 1)/(e + 1) >= 2. By (B), (q^(m-1) + 1, q - 1, q^(m-2) - 1) needs all q^m points of every m-dimensional F_q-subspace, for every prime power q and m >= 3, over every field containing F_q, including fields with no subfield of q^2 elements (F_27, F_64, F_125, F_3(t)), where #5055 (5) cannot apply. #5055's limitations: \"no instance with e >= 1 is formalized: for e >= 1 part (5) is a conditional statement, and the unconditional extremal examples with e >= 1 are (3) and (4)\" (there (k - 1)/(e + 1) = 0, 1); for these (k, l, e), (B) answers its \"does not say that e + 1 | k - 1 suffices over a given field\".\nNew steps: a zero-error base on every F_q-plane of every field strictly containing F_q (an anisotropic binary quadratic form read through coordinate extractors of degree q; over F_{q^2} with the norm it is #5031 (2) up to sign), and subspace polynomials as maps with coset fibres from an m-space onto such a plane. (A) states #5055 (5)'s covering step for every extremal zero-error base; given ListErr.witness its proof is short (composed fits miss exactly the fibres).\nCredited, not new: the e-error double count (#5055's ListErr.witness, used unchanged), the covering idea (#5055 (5); its limitations already name X^p - X as a covering map), the bound k l + 1 and the zero-error witness (#5031). Subspace polynomials are classical (Ore) and on the ledger (#2101, #3252); they are re-proved here in K-linear form, since #3252 works over F_p with other imports.\n(A) lifts other bases too: our open #5151's (3,3) base over F_16 gives (5,3,1) on 20 points of F_256 (numerical, not formalized). Duplicate check 2027-01-02, all PR states up to #5250: no overlap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points; attained only if e+1 | k-1",
+      "relationship": "Declared dependency. Its root (part (1)) is the first clause of (A) and (B); its criterion ListErr.witness proves the lower bound in (A) and, at e = 0, the plane base. Its part (5) is (A) for #5031 (2)'s configuration, conditional on g; its limitations name the missing unconditional instances with e >= 1 supplied by (B)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on k l + 1 points, every field and domain; k l + 1 is needed over F_q, q = k l + 1, and for k = 2",
+      "relationship": "The setting, the number k0 l + 1 that (A) lifts, and the zero-error witness that #5055's criterion extends. Not a declared dependency (ListErr.witness at e = 0 covers its use)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5116 (credited, pyggie): zero-error RS list recovery with k = 2: all 2l+1 points are needed over F_q with q > 2l+1, q = ±1 mod 2l+1, in characteristic 2l+1 and over the reals",
+      "relationship": "Zero-error attainments for k = 2 by other constructions, through #5031's witness. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5121 (credited, instasamer): e-proximity to any linear code of dimension k is decided on (k+1)(e+1) coordinates; pulled-back RS codes attain it",
+      "relationship": "Pull-back along a map with e + 1 coordinates over each point, for a single word and the pulled-back code (RS of degree < k in phi). Here the code stays RS, of degree < (k0 - 1)(e + 1) + 1, with lists of size l. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2101 (credited, instasamer) and https://github.com/MuncleUscles/pq-theory/pull/3252 (credited, misaka-eth): subspace-polynomial lists of RS codes; BKR06 lists for real parameters",
+      "relationship": "Use subspace polynomials (additive, kernel the subspace) for list sizes at large agreement. Here the subspace polynomial serves as a full-fibre covering map; its facts are re-proved in K-linear form. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5151 (open, filipmm, ours): zero-error RS list recovery with k = l = 3 needs all 10 points over every field containing F_16",
+      "relationship": "Another extremal zero-error base; (A) lifts it (not formalized here). Neither uses the other."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of positions that decide list recovery with e errors, attained unconditionally",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055",
+        "title": "RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited dependency whose conditional part (5) and missing unconditional instances with e >= 1 are addressed here; its criterion ListErr.witness carries the proofs.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record giving the zero-error number k0 l + 1 whose attainments (A) lifts.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A maths run on 2027-01-02 noticed that the fits of an extremal zero-error configuration, composed with a map with full fibres, miss exactly the fibres, and that subspace polynomials give such maps onto F_q-planes. Checked numerically before the formalization: (10,2,2) on F_27 and on a non-subfield 3-space of F_81, (5,1,1) on F_8 and a 3-space of F_32, (9,1,3) on a 4-space of F_32, (5,3,1) on 20 points of F_256; fits miss exactly their fibre and the whole domain is inconsistent in each case."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/list-recovery-error-lift.json",
+    "reproduce": "pnp check research/submissions/list-recovery-error-lift.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0; dependency pr-5055-5c9eebd4ef67-dc157acda257). Selected theorem LiftQ.result; Mathlib only, the six imports of #5055. Axioms: propext, Classical.choice, Quot.sound. No native_decide and no decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5055-5c9eebd4ef67-dc157acda257",
+      "use": "The first conjunct of LiftQ.result cites B_4d7b41a1bce3...ListErr.result, part (1), at k = (k0 - 1)(e + 1) + 1 (and again in (B) at k = q^(m-1) + 1, e = q^(m-2) - 1). The lifting lemma calls ListErr.witness on the composed fits P_y(g(X)), whose miss sets are the fibres of g; the plane base calls it at e = 0.",
+      "importance": "Gives the lower bound in (A) for every field, infinite ones included, by #5055's e-error double count, and the matching upper bound that makes |D| the exact number."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the bounds k l + 1 and l(k + e) + e + 1, the criterion ListErr.witness and its double count, the covering idea of #5055 (5) (#5031, #5055, instasamer); subspace polynomials (classical, Ore; on the ledger in #2101, #3252). Ours: the lifting lemma for every extremal zero-error base, subspace polynomials as full-fibre maps onto F_q-planes, the family (B), the quadratic-form plane base, the numerical checks, and the Lean formalization (comp_deg, lift, spol and its lemmas, family_core, exists_crd, plane, result, plane_case). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "(A) needs an extremal zero-error base on exactly k0 l + 1 points and a map with exactly e + 1 points of D over each base point; it lifts zero-error bases only and says nothing where no such map exists. Every extremal example here has a domain of exactly #5055's h = l(k + e) + e + 1 points; long domains are not treated. (B) gives one (k, l, e) for each (q, m), with (c + 1) l + 1 = q^2 a prime power: #5031's question for k l + 1 not a prime power is untouched, and pairs with e + 1 not dividing k - 1 (never attained, #5055 (2)) are not concerned. Over fields containing F_{q^2}, #5055 (5) with a full-fibre map onto F_{q^2} (for even m the relative trace from F_{q^m}) gives the same (k, l, e) on that map's preimage; there (B) adds only unconditionality and arbitrary subspaces as domains. Domains in (B) are F_q-subspaces; other domains, fields of characteristic 0 and whether the field condition is necessary are not treated. Existence only: no count of the codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes (evaluations of polynomials of degree < k at distinct points). No claim about the soundness of any protocol."
+}
