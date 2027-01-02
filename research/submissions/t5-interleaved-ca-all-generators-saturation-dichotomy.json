@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Interleaving preserves ordinary correlated agreement error or one stack forces error one for every generator",
+  "claim": "Fix a length n module code C over a sampleable finite field, a finite positive interleaving width, a finite arity of at least two and a joint radius d >= 0. Write I for the interleaved code. A stack is jointly close if its words agree with codewords on one common set of at least (1-d)n positions. Call a stack over I an obstruction if it is not jointly close but every linear combination of its words is d-close to I. Without an obstruction, each stack outside joint proximity admits one linear functional on the interleaved rows that keeps it outside joint proximity over C. In that case ProximityGap.caError G I r d equals the base error for every generator G of this arity and every fold radius r >= 0. If an obstruction exists, ProximityGap.epsMca C d is one and the same stack realizes interleaved error one for every G at r >= d. Thus at equal radii even one strict increase implies saturation for all G. A base affine-line mutual error below one guarantees exact transfer even for r < d.",
+  "novelty": "Ordinary CA error only counts stacks that fail on every possible common fitting set. From a far fold choose a still-far row mixture with the fewest nonzero output rows. If two rows survive, moving one onto the other in a separate slot produces a non-joint stack whose folds all have smaller support. This yields a functional independent of both the sampling law and the fold radius, with no bound on seed count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ea8f595793a7c7f43850b8d663132280fe1b9d00/research/submissions/t5-mca-two-row-stabilization-and-saturation.json",
+      "relationship": "For MCA saturation each fold needs a failure on one fitting set. That does not exclude a joint fit elsewhere. Here the stack must fail on every large set. Compare MCA compression and equality below half distance: https://github.com/MuncleUscles/pq-theory/blob/5148d268543702a9deae5f96a0eafaa4d278cd2d/research/submissions/mca-row-threshold.json https://github.com/MuncleUscles/pq-theory/blob/abc71a9382162466a01c7ecdd7a268097f573f42/research/submissions/t5-general-generator-mca-eq-ca-below-half-dist.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8a62e56e371638a807f72f1e271f582c605209ea/research/submissions/ca-line-to-flat-transfer-full-flat-obstruction.json",
+      "relationship": "Ordinary CA varies there with affine dimension, not alphabet width. Compare affine MCA and the Helly construction of special saturated stacks: https://github.com/MuncleUscles/pq-theory/blob/beeb3f581f3d746e1328e0e79c1e500589edd8ac/research/submissions/affine-space-mca-error-equals-line-exact.json https://github.com/MuncleUscles/pq-theory/blob/f5fb43c245e3285b659fef9686a065144e8851c1/research/submissions/joint-proximity-helly-number-exact.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/411204a9c2c686feb38cbce683855ff097d4094a/research/submissions/t5-dg25-scalar-interleaving-transfer-exact-error-frontier.json",
+      "relationship": "The scalar frontier, module counterexample and one-error result address uniform affine transfer, not a fixed code. https://github.com/MuncleUscles/pq-theory/blob/dd03e9145680a62c60c26977aae3d8d8b1c1f558/research/submissions/dg25-interleaved-ca-transfer-fails-beyond-unique-decoding.json https://github.com/MuncleUscles/pq-theory/blob/aa59266cc1576abccb54870391d1004862facbc5/research/submissions/t5-dg25-scalar-interleaved-transfer-one-error.json The unique-decoding lift is at line 866 of https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/DG25/MainResults.lean"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/t5-independent-generator-ca-exact-interior-frontier.json",
+      "relationship": "Independent and row-sampling results fix the generator and Reed-Solomon code family. https://github.com/MuncleUscles/pq-theory/blob/a74fa78df3fc961ecc7bc01bc4dc49547fdec6bd/research/submissions/t5-row-sampling-ca-sum-decomposition-phase.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-4184-c4fa49648f3e-9a2a494cf09c.json",
+      "relationship": "Archived rejections concern one-row MCA, DG25 composition and locators, not CA transfer. https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-4458-f553cacabc61-1a537fe60de6.json https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-4136-08130f594dec-e32050eff252.json Weighted suprema and agreement: https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-2644-24d673400c1d-41f9f2690b61.json https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-2516-6eaf85ab39e8-2b5b3e09834a.json https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-2433-9a14c0ce9d83-98dba37190df.json https://github.com/MuncleUscles/pq-theory/blob/e55388a94303ea2cc423ca41a961d99a55dfa4d3/reports/pr-741-2cf84037a9e6-b9c42d0d0118.json"
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Errors at lines 62 and 92. Joint fits and distance: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/Projection.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean Generators and MCA transfer: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean"
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/2882ddfff0051f765f429487570d3f96dc18ea49/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "MCA transfer, field-weighted bound and CA indexing: https://github.com/Verified-zkEVM/ArkLib/blob/c70426e19f26eb1d44a23911d9ca80c1edeb03df/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean https://github.com/Verified-zkEVM/ArkLib/blob/2be1a353053150890ea74f4e8b7ab5d552108da8/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean API tests: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/InterleavedCode/Projection.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ProximityGenerator/Interleaving.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ProximityGap/Basic.lean"
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/a98ecedb2bb8fbe2febe8d9c7b77390b4f276e69/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Johnson/Probability.lean",
+      "relationship": "Post-pin Johnson and curve bounds address MCA, not ordinary CA. https://github.com/Verified-zkEVM/ArkLib/blob/f305cf0198033f9b3addfa3cb3f83dd7035476ac/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean Migration and later API: https://github.com/Verified-zkEVM/ArkLib/blob/40252d7259ad989822fe19ef4fa5eae6845eafa6/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean. Merged independent-MCA transfer https://github.com/MuncleUscles/pq-theory/blob/22c2b70f5e88d79b9fe921c7dea6c4767353bf69/research/submissions/independent-mca-from-affine-line-exact.json parallels full_line, and https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean#L472-L478 covers scalar affine full_ca. Neither proves ordinary-CA row relocation or unrestricted generator transfer."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement under interleaving",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+        "title": "Numeric proximity-gap and correlated-agreement errors",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "CA, affine MCA and the probability lower bound use these interfaces: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean",
+        "priority_evidence": "Generator indexing and test: https://github.com/Verified-zkEVM/ArkLib/blob/2be1a353053150890ea74f4e8b7ab5d552108da8/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ProximityGap/Basic.lean Migration and snapshot: https://github.com/Verified-zkEVM/ArkLib/blob/40252d7259ad989822fe19ef4fa5eae6845eafa6/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean"
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+        "title": "Mutual correlated agreement under row-wise interleaving",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Line 207 applies with field seeds. Row projection: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/Projection.lean History: https://github.com/Verified-zkEVM/ArkLib/blob/2882ddfff0051f765f429487570d3f96dc18ea49/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean https://github.com/Verified-zkEVM/ArkLib/blob/c70426e19f26eb1d44a23911d9ca80c1edeb03df/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean Tests: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/InterleavedCode/Projection.lean https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+        "priority_evidence": "Distinguished in prior_art at commit-pinned URLs."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/DG25/MainResults.lean",
+        "title": "DG25 affine gaps lifted to interleaved codes",
+        "authors": [
+          "Chung Thai Nguyen",
+          "Quang Dao"
+        ],
+        "relationship": "Scalar frontier, one-error case and module counterexample: https://github.com/MuncleUscles/pq-theory/blob/411204a9c2c686feb38cbce683855ff097d4094a/research/submissions/t5-dg25-scalar-interleaving-transfer-exact-error-frontier.json https://github.com/MuncleUscles/pq-theory/blob/aa59266cc1576abccb54870391d1004862facbc5/research/submissions/t5-dg25-scalar-interleaved-transfer-one-error.json https://github.com/MuncleUscles/pq-theory/blob/dd03e9145680a62c60c26977aae3d8d8b1c1f558/research/submissions/dg25-interleaved-ca-transfer-fails-beyond-unique-decoding.json Related flat obstruction and Helly bound: https://github.com/MuncleUscles/pq-theory/blob/8a62e56e371638a807f72f1e271f582c605209ea/research/submissions/ca-line-to-flat-transfer-full-flat-obstruction.json https://github.com/MuncleUscles/pq-theory/blob/f5fb43c245e3285b659fef9686a065144e8851c1/research/submissions/joint-proximity-helly-number-exact.json",
+        "priority_evidence": "Distinguished in prior_art at commit-pinned URLs."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/a98ecedb2bb8fbe2febe8d9c7b77390b4f276e69/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Johnson/Probability.lean",
+        "title": "Johnson mutual correlated agreement error over finite fields",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Compare this MCA estimate with the curve bound by Nam Ngo. https://github.com/Verified-zkEVM/ArkLib/blob/f305cf0198033f9b3addfa3cb3f83dd7035476ac/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean",
+        "priority_evidence": "Distinguished in prior_art at commit-pinned URLs."
+      }
+    ],
+    "discovery_basis": "For an obstruction, minimize the number of fitting sets of a fold v. Pick a stack word w failing on one of them. If every fit of v+t*w fit both inputs, the collection would strictly shrink. This yields mutual error one on the line. Priority comparison is limited to the cited ArkLib revisions, merged records and reports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-ca-all-generators-saturation-dichotomy.json",
+    "reproduce": "Run pnp check research/submissions/t5-interleaved-ca-all-generators-saturation-dichotomy.json --lean with Lean 4.36.0. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the row relocation and fitting-set arguments and formalized the ordinary CA dichotomy with AI assistance. ArkLib supplies the definitions and affine MCA transfer."
+  },
+  "limitations": "Finite positive length and width, decidable module alphabet and fixed arity at least two. Saturation need not be a strict increase. Mutual error one alone does not imply the obstruction. No saturation claim for smaller fold radii. At joint radius at least one all stacks are jointly close."
+}
