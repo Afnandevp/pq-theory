@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Printed list-three designs at m=4, n=12 in characteristics 2, 3, 5: outside F4, F3, F5 yes, over F2 or F3 no",
+  "claim": "For every field F, let P(F) be the existence of a subspace C of F^12 with alphabetRate C = 1/3, IsSubspaceDesign 1 with profile tau(1)=1/3 and tau(r)=1 for r != 1 (the printed s=1 profile at rate 1/3), and Lambda(C, 1/3) at least 3, where 1/3 = (1-rate)/2. In characteristic 2, P(F) holds if some t lies outside F4 (t != 0, 1 and t^2+t+1 != 0) and fails if every element is 0 or 1. In characteristic 3, P(F) holds if some t is outside {0, 1, -1} and fails if every element lies in {0, 1, -1}. In characteristic 5, P(F) holds if some t is outside {0, 1, 2, 3, 4}.",
+  "novelty": "Merged #5113 gives printed s=1 list-size-3 designs at general m with field-size hypotheses and states the small finite fields remain open, with known instances m=3,n=9; m=4,n=12 in characteristic 7; m=2,n=6. Open #5105 treats m=4,n=12,s=1 in characteristic 0 or at least 11 and explicitly does not claim characteristics 2, 3, 5. Merged #5060 is the single m=4,n=12 characteristic-7 instance. This submission closes characteristics 2, 3 and 5 at m=4,n=12 outside the prime subfields F4/F3/F5 respectively, and proves impossibility over F2 and F3. The obstacle is not a rescaling of the characteristic-7 matrix: each characteristic needs its own parametrised generator alpha+beta*t whose 4x4 minors factor over exactly the forbidden roots (t, t+1, t^2+t+1 in characteristic 2; 0,1,-1 in characteristic 3; 0,1,2,3,4 in characteristic 5), so every five columns contain a nonzero minor, minimum weight is at least 8, and an explicit centre is at distance 4 from three codewords. Impossibility over F2 is a first-moment count (zero coordinates at least 96 against at most 72) and over F3 a second-moment count (1512 against 1424), using evaluation-kernel lower bounds. Novelty checked 2027-01-02 across the whole pq-theory track including closed PRs: printed-profile/Lambda records are #4358, #4585, #4590, #4758, #4784, #4947, #5017, #5022, #5023, #5060, #5105, #5113, and none treats m=4 in characteristics 2, 3 or 5.",
+  "limitations": "Only m=4, n=12, s=1, rate 1/3 and characteristics 2, 3, 5. The F4-like and F5-like cases are explicitly left open: neither existence nor impossibility is claimed there. No exact Lambda value beyond at least 3, no other lengths, rates, depths or characteristics, and no milestone are claimed.",
+  "research_direction": "Printed subspace designs and list-decodability thresholds in small characteristics",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5113",
+      "relationship": "Merged: printed s=1 list-size-3 designs at general m under field-size hypotheses; limitation states small finite fields remain open and lists m=4,n=12 only in characteristic 7. Here characteristics 2, 3, 5 at m=4 are closed outside F4/F3/F5, with F2/F3 impossibility."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5105",
+      "relationship": "Open: m=4,n=12,s=1 printed-profile Lambda at least 3 in characteristic 0 or at least 11; explicitly does not claim characteristics 2, 3, 5. This submission is exactly those excluded characteristics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5060",
+      "relationship": "Merged: the single m=4,n=12,s=1 characteristic-7 instance. Here three parametrised families in characteristics 2, 3, 5 plus two impossibility results."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5023",
+      "relationship": "Merged: m=3,n=9,s=1 exact criterion, list-three design iff not F2. Here the next length m=4,n=12 in characteristics 2, 3, 5, where the threshold moves to outside F4/F3/F5 and F4/F5 remain open."
+    },
+    {
+      "reference": "ArkLib upstream CodingTheory.IsSubspaceDesign and Code.Lambda (pinned ArkLib closure)",
+      "relationship": "Anchors for the printed subspace-design profile and list-size Lambda in the statement."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5113 past its small-finite-field limitation and of open #5105 into its explicitly excluded characteristics 2, 3, 5 at m=4,n=12. Parametrised generators alpha+beta*t were searched so every five columns contain a 4x4 minor factoring over exactly the forbidden roots of each characteristic; the centre is at distance 4 from 0 and the first two generator rows. F2/F3 impossibility by first/second moment counting with evaluation-kernel bounds. F4/F5 were investigated computationally but no formal impossibility was found, so they are left explicitly open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-list-three-m4-n12-char235.json",
+    "reproduce": "Run pnp check on this submission; the Lean artifact compiles isolated with the declared imports under Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: pinned ArkLib IsSubspaceDesign/Lambda/alphabetRate and the merged printed-profile records #5113, #5060, #5023. Ours: the three parametrised characteristic-2/3/5 generators with factored minors, the explicit centre, and the F2/F3 moment-counting impossibility."
+  }
+}
