@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "AHIV22 Lemma 4.3 at distance 3e: shortest failing linear code has length 3e when e ≥ q",
+  "claim": "For every finite field F with q = |F| and every e ≥ q, a linear code of minimum distance 3e for which ArkLib's AHIV22 Lemma 4.3 fails exists at length n if and only if 3e ≤ n, so the shortest failing length is exactly 3e, not e(q+1). Theorem Lemma43LargeE.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.AHIV22Support at the pinned ArkLib 08dd9464; no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned names: LinearCode, WordStack, Matrix.rowSpan, Code.dist, Code.distFromCode, interleaving and the interleaved code. Target: dist_interleaved_code_to_code_lb (ProximityGap/AHIV22Support.lean:226). Construction at length 3e: the repetition code truncated to 3e positions (distance exactly 3e) and a two-row stack whose columns are one representative of each of the q+1 projective directions, e-q further copies of (1,0), and 2e-1 zero columns. Every row-span word a*u+b*v vanishes at the direction column orthogonal to (a,b), so it is within e of the zero codeword; but the zero column fibre has only 2e-1 positions, and against any nonzero pair of constants the 2e-1 zero columns all disagree, so the stack is more than e from every interleaved codeword. Below 3e no code of distance 3e exists at all. Summit T5.",
+  "novelty": "Credited #5044 proves the least failing length e(q+1) for 1 ≤ e < q and states verbatim in its limitations: \"The range e < q is the pinned lemma's field-size hypothesis; e ≥ q is not treated.\" This closes that regime and the answer changes form: the threshold drops from e(q+1) to 3e exactly at e = q. The mechanism is opposite to #5044's: its lower bound needs q > e so that additive decoding errors share a support of at most e positions; at e ≥ q an additive error pair with support exactly e+1 exists, because the q+1 direction columns fit inside the support, and the repetition code already attains the trivial length bound 3e. Extending the e(q+1) formula past e = q is false already at q = e = 3, where length 9 works against the formula's 12. Credited #4848 and #3827 give failing codes at length e(q+1) and above in the window 2e < d ≤ 3e for e < q; #4473 is the Reed-Solomon case. Whole-track title-and-body search over all pq-theory pull requests for AHIV, Lemma 4.3 and dist_interleaved found only #5044, #4848, #4839, #4473, #3911, #3866, #3827, #3787, #3192 and #3085; none treats the least length at e ≥ q.",
+  "limitations": "Only the regime e ≥ q at distance exactly 3e, for linear codes over a finite field. The range e < q is the credited #5044 threshold e(q+1) and is not reproved here; least lengths for 2e < d < 3e, classification of least-length codes, and module alphabets remain open. Nothing is claimed about caError, mcaError or prob_of_bad_pts.",
+  "research_direction": "Summit T5 proximity gaps: exact hypotheses of the deterministic row-span lemma (AHIV22 Lemma 4.3) behind ArkLib's prob_of_bad_pts, for linear codes",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean:226, dist_interleaved_code_to_code_lb (AHIV22 Lemma 4.3)",
+      "relationship": "The pinned lemma whose failing codes are measured; its names are imported unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5044",
+      "relationship": "Credited: least failing length e(q+1) at distance 3e for 1 ≤ e < q; its limitations state e ≥ q is not treated. This record answers that regime with threshold 3e."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4848",
+      "relationship": "Credited: failing codes of length e(q+1)+d for 2e < d ≤ 3e and e < q; lengths and the e ≥ q regime left open."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5044",
+        "title": "AHIV22 Lemma 4.3 at distance 3e: shortest failing linear code has length e(q+1), 1 ≤ e < q",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Credited record whose limitation (e ≥ q not treated) is answered here.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "Limitation-first scout of fresh pq-theory merges on 2027-01-02 after the 19:06 WIB NO-GO; #5044's e ≥ q limitation is outside the printed/list-recovery families. The support count qS = sum of direction weights shows an additive error pair of support e+1 exists iff e ≥ q, giving the repetition-code construction; the q = e = 3 case was brute-checked in plain Python before formalisation. Novelty: title-and-body grep for AHIV, Lemma 4.3 and dist_interleaved over every pq-theory pull request, all states, #1 to #5254."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv22-lemma43-least-failing-length-3e-at-e-at-least-q.json",
+    "reproduce": "Run pnp check on this submission; the Lean artifact compiles isolated with the declared imports under Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: pinned ArkLib LinearCode, WordStack, Matrix.rowSpan, Code.dist, Code.distFromCode and interleaving, and the credited records #5044 and #4848. Ours: the e ≥ q threshold 3e, the direction-column stack over the truncated repetition code, and the Lean formalisation."
+  }
+}
