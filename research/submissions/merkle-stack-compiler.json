@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Minimum-cost child exchanges for bounded-stack VCVio batch Merkle verification with monadic effects",
+  "claim": "For any pinned VCVio BatchProof and selected values, assign each typed internal address a permission bit and a natural price for evaluating the right child first. A legal depth-first tape pushes one selected value or stored frontier root at a time and reduces two stack entries per hash. A reversed reduction restores the original operand order. The compiler constructs an array for all stack capacities from zero through a supplied limit. For every capacity k in the array and every budget, a tape is returned within budget exactly when some legal tape fits that budget and passes an independent instruction-by-instruction stack check at k. This check rejects both underflow and overflow. A returned tape passes with k extra slots above any initial stack depth, leaves one extra item, and has 2q+1 instructions with exactly q hash addresses forming a permutation of the reference traversal, where q is BatchProof.queryCount. For a lawful monad, suppose that at each permitted exchange the two concrete child programs followed by the parent hash are equal in either evaluation order with hash arguments fixed. Then executing the returned tape on any incoming stack is equal in that monad to getPutativeBatchRootAddressedM followed by pushing its result onto the original stack. The exchange law is needed only for that semantic equality. No honesty or acceptance premise is used.",
+  "novelty": "A structural query count does not determine the least cost of fitting a pruned verifier into a fixed stack when some orders are forbidden and others carry different prices. A minimum-register recurrence also discards tradeoffs available at larger capacities. This proof gives a concrete compiler and a separate specification of every legal instruction sequence. A successful depth check forces the first child to leave exactly one additional digest, so the second child's precise available capacity follows from the emitted code. This yields both directions of the budget equivalence and a finite array implementation. An independent induction over the pinned batch constructors tracks all typed hash addresses with multiplicity. The semantic proof composes stack transformations in the actual callback monad, including the two asymmetric pruning cases. Permitted swaps need equality only for the two specific child computations under their parent continuation. Setting all permissions to false keeps the reference order without any commutativity assumption.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Addressed.lean#L37-L89",
+      "relationship": "The pinned effectful interpreter always visits the selected left subtree first. This proof compiles that interpreter with locally justified child exchanges and retains its monadic result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/QueryBound.lean#L35-L74",
+      "relationship": "Defines the reference structural query count and an oracle bound. Here a tape has that many reductions, and their addresses form a permutation of the reference trace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1091",
+      "relationship": "The register result for a binary hash tree characterizes minimum slots with either child order. Here a capacity is given, orders may be blocked or priced, and actual instructions are checked against the effectful pruned verifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1249",
+      "relationship": "The signer-side black-pebbling model permits arbitrary recomputation and determines a register minimum. Here the model is one depth-first verification with no recomputation and the objective is exchange price."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3140",
+      "relationship": "Relates BatchProof.queryCount to selected leaves. We retain exactly that count while optimizing the stack-constrained order and proving semantic preservation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Relates batch acceptance to deterministic cache execution. This proof works with the actual addressed monadic fold on arbitrary batch data, with no cache or acceptance premise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3104",
+      "relationship": "A witness stream supports reconstruction after sparse changes. Our stream is executable verification code whose scheduling choices are optimized and related to the native batch interpreter."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3088",
+      "relationship": "The indexed title describes mixed-height streams and raw leaf folds during construction. The present verifier takes arbitrary pruned batch proofs, chooses exchange order and checks live stack capacity on its instructions."
+    }
+  ],
+  "research_direction": "T1 shared Merkle batch verification for XMSS, preserving typed oracle calls and monadic semantics under a stack budget.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Addressed.lean#L37-L89",
+        "title": "Node-addressed batch Merkle openings",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The pure addressed fold hosts the compiler tables and tape specification. The monadic fold is the exact execution target.",
+        "priority_evidence": "Pinned VCVio 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Map.lean#L28-L50",
+        "title": "Mapping selected values and batch proofs",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Lifts each selected value and each frontier root to a compiler leaf without changing the underlying selector.",
+        "priority_evidence": "Pinned VCVio 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/QueryBound.lean#L35-L74",
+        "title": "Structural query accounting for batch openings",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The typed trace permutation and instruction count both refer to BatchProof.queryCount.",
+        "priority_evidence": "Pinned VCVio 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1091",
+        "title": "Exact register frontier for hash-tree evaluation",
+        "authors": [
+          "Richkys1"
+        ],
+        "relationship": "Prior register-order problem. The new result optimizes swap cost at every capacity with a permission mask and certified monadic semantics.",
+        "priority_evidence": "Public signatures research PR 1091."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned VCVio addressed batch definitions, maps, interpreter and query counts. Searched the cached 4,219-entry theory evidence index, 202 open titles, credited bricks and local research ledgers for stack programs, registers, streams, typed address costs, batch verification, effect ordering, pruning and scheduling. Compared the closest theory claims and the signatures register results. My prior #5168, #5182 and #5190 concern log indexing, reuse of retained trees and memo cache eviction respectively. This bounded review cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-stack-compiler.json",
+    "reproduce": "Run pnp check research/submissions/merkle-stack-compiler.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check BatchTape.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Designed the checked tape, local exchange certificate, finite stack-capacity compiler and independent program specification. Proved dry-run completeness and optimality, monadic stack simulation, query-address conservation and tabulation refinement. Uses only pinned baseline imports."
+  },
+  "limitations": "Optimality is among whole-subtree depth-first evaluations with one push per selected or frontier value, no recomputation or interleaving, and additive prices for permitted right-first choices. Stack capacity counts live digests, excluding the proofs, code, compiler tables, callback workspace and control data. Building candidate lists can copy code. There is no wall-time or total-memory claim. The structural address count counts hash instructions in a complete tape. Actual callbacks may issue many oracle queries, fail or short-circuit. Exchange equality is a sufficient hypothesis for full monadic equivalence and is not inferred from equal output values. This is a classical functional and resource theorem for the T1 Merkle verification component. It proves no quantum security bound or milestone."
+}
