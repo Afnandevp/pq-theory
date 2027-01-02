@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact independent batching error from affine lines for every arity at least two",
+  "claim": "Let C be a proper finite-length module code over a finite field of size q, with any vector space alphabet and real radius delta >= 0. A seed is MCA-bad if the mixture agrees with a codeword on some set of at least n(1-delta) coordinates but some input has no codeword extension on that set. The set may depend on the seed. For every m >= 0, the worst-case CoreDefinitions.mcaError for independentGenerator on m+2 inputs equals that on two inputs. Write L for the error of AffineLineGenerator, with weights (1,t). If some fixed pair of words satisfies IsMCA for every vector of two coefficients, both errors are 1. Otherwise the independent error is exactly (1 + (q-1)qL)/q^2.",
+  "novelty": "The reduction to two independent inputs needs no rank bound on projected fits and no dimension bound on the alphabet. The key step counts partial covers. For a fixed family choose a bad coefficient vector h with the fewest witnessing coordinate sets. Fix one witness and let P be the subspace of vectors fitting there. For x outside P, every bad x+t h loses that witness and must gain one excluding h. Unless a pair covers all seeds, there is a missing t=c. The change of parameter t to 1/(t-c) preserves the hits and adds the direction h at zero, so each such translate has at most qL-1 hits. Counting all translates and using that P has density at most 1/q gives the upper bound. The origin and the nonzero multiples of the maximizing affine seeds attain it. In particular a Reed-Solomon line upper bound B/q < 1 gives an upper bound (1 + (q-1)B)/q^2 for independent batching, strictly below B/q when B > 1.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/96ff778832c8e9ee97b3b6619e081c7900825fa7/research/submissions/mca-arity-stability.json",
+      "relationship": "Gives compression under a rank test on proper projected fits modulo the code. Here the worst-case error stabilizes at two even when that test fails, without asserting the same embedding guarantee."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5609ec80dc5ac862f0f4364ed171e0dc8148e5c8/research/submissions/t5-independent-generator-ca-exact-interior-frontier.json",
+      "relationship": "Computes the exact two-input Reed-Solomon correlated-agreement error in the unique-decoding interior regime via direction multiplicity. It does not handle arbitrary module codes, higher arity, or seed-dependent MCA transfers from affine lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d4bf657a88ab4884919ab8952b75a39171f78a46/research/submissions/lemma46-mca-equals-ca-generator-frontier.json",
+      "relationship": "Equates MCA and CA below unique decoding for multi-output generators over linear codes. The present equality holds for MCA at any nonnegative radius for every proper module code, including past unique decoding and full coverage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/30e6df3785d2b375a21ef08d1f8650dec2854c88/research/submissions/mca-hyperplane-cover.json",
+      "relationship": "Characterizes exact small-radius MCA via hyperplane covers under agreement and distance conditions, without requiring an MDS generator. Here partial covers and projective reparameterization give an exact independent-generator transfer at every nonnegative radius for proper module codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae56e9c508d10432041eb185e1f7d14afded1016/research/submissions/rs-affine-grid-projective-transfer.json",
+      "relationship": "Obtains the same projective correction for Reed-Solomon near seeds with individually decodable directions and restricted parameters. The present event is MCA with seed-dependent witnesses for any proper module code and includes saturated line error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/beeb3f581f3d746e1328e0e79c1e500589edd8ac/research/submissions/affine-space-mca-error-equals-line-exact.json",
+      "relationship": "Fixes the leading coefficient at one. Independent weights include the missing directions and the zero seed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ac2e060c8c42b823995f6deb349b5b7c0cdea716/research/submissions/t5-independent-generator-mca-exact-frontier.json",
+      "relationship": "Classifies zero error and proves the 1/q floor. It does not compute positive independent error from the affine maximum."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/AffineGenerator.lean#L110-L116",
+      "relationship": "The projected kernel bound controls the exceptional subspace P. The affine-space transfer in this file is for a different generator."
+    }
+  ],
+  "research_direction": "Summit T5, correlated agreement and Reed-Solomon proximity gaps (pq-theory/README.md:93-97). From affine-line error to independent batching.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean#L118-L193",
+        "title": "Proximity generator definitions",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the projected agreement event and its worst-case probability over input families.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/ea8f595793a7c7f43850b8d663132280fe1b9d00/research/submissions/t5-mca-two-row-stabilization-and-saturation.json",
+        "title": "MCA error stabilizes at two interleaved rows and every strict increase reaches one",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Credit for the minimum-incidence argument for full covers. The present argument applies it only to bad seeds and derives a density inequality.",
+        "priority_evidence": "Merged pq-theory record at ea8f595793a7c7f43850b8d663132280fe1b9d00."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Johnson/Probability.lean#L41-L48",
+        "title": "Reed-Solomon Johnson affine-line MCA bound",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Supplies an example Reed-Solomon affine-line upper bound to plug into the transfer, rather than bounding independent coefficients.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/BatchSchedule.lean#L160-L183",
+        "title": "WHIR independent batch schedule",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the seed itself as the coefficient vector. Its fixed-vector zero-evasion bound does not count seed-dependent agreement events.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Derived the partial-cover translate count and the exact independent MCA identity from the pinned event. The cited rank test, cover argument and projective grid result describe related techniques. No submitted Lean artifact is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/independent-mca-from-affine-line-exact.json",
+    "reproduce": "Run pnp check research/submissions/independent-mca-from-affine-line-exact.json --lean with Lean 4.36.0 and ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013. The theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Developed the partial-cover count, affine reparameterization, matching lower bound and Lean proof with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The radius is nonnegative and the code is not the whole word space. Coefficients are uniform on the full field. The equality compares worst cases, not each family separately. The theorem does not compute L or decide full coverage from L = 1. It is a correlated agreement transfer, not a general Reed-Solomon proximity-gap bound or a security proof for WHIR or Spartan."
+}
