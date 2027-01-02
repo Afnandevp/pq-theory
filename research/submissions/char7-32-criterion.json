@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error RS list recovery, k = 3, l = 2: seven points are needed iff char F = 7 (every field), first exact field criterion at k >= 3, l >= 2",
+  "claim": "Selected theorem Char7.result (Lean 4.36.0, Mathlib only, the six imports of credited #5031; one dependency, #5031, whose root ListHelly.result the proof cites first; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting of #5031: D a finite subset of a field F, an input list L x (a finite set) at each point, and S ⊆ D consistent when some polynomial p of degree < k has p(x) ∈ L x for every x in S (zero-error list recovery). Here k = 3, l = 2, so k l + 1 = 7.\nFor every field F:\n(1) some domain D of 7 points with lists of size at most 2 has every proper subset consistent and D not, if and only if ringChar F = 7;\n(2) equivalently, six points decide: for every domain D and lists of size at most 2, D is consistent iff every subset of at most 6 points is, if and only if ringChar F ≠ 7.\nSo over every field of characteristic other than 7 (characteristic 0 included) six points decide (3,2) zero-error list recovery, and in characteristic 7 all seven are needed.\nProof of necessity. Drop point j: a quadratic P_j meets every list but the one at x_j, and misses that one (else D is consistent). At each point the six other fits take at most two values and two fits agree at most twice; counting agreeing pairs (at most 42, at least 6 per point) forces a 3+3 split everywhere (the equality case of #5031's double count). A search checked by the Lean kernel (decide +kernel, 4,647 nodes, 120 labelled patterns) shows that the pattern is, after relabelling, the cyclic design: fits a and b agree at points 2a - b and 2b - a (mod 7). For fits m - d, m, m + d the three agreement pairs partition the other six points and the three differences of fits are multiples of (y - u)(y - v) summing to zero, so one invertible Möbius map swaps all three pairs. Products of these maps give a Möbius map h with h(x_j) = x_(j-1) on all seven points and a map rho with rho h rho^-1 = h^2 up to a scalar (both agree on three points). For h with trace t and determinant d: h^7 is scalar and h is not, so t^6 - 5t^4 d + 6t^2 d^2 - d^3 = 0; conjugacy to h^2 gives (t^2 - d)(t^2 - 4d) = 0; the first factor forces d^3 = 0, the second 7 d^3 = 0, so 7 = 0 in F.\nSufficiency: in characteristic 7 the prime field {0, ..., 6}, lists {1 - x^3, -1 - x^3} and fits (X - s)^3 - X^3 (the nonzero cubes of F_7 are ±1), closed by #5031's ListHelly.witness with k = 3, l = 2.",
+  "novelty": "New: necessity, and with it the first exact field criterion for attainment of k l + 1 at k >= 3, l >= 2. Over every field of characteristic other than 7 no seven-point domain needs all seven points at (3,2), so six points decide on every domain. #5031's limitations: \"For other pairs, and for a given field, the least deciding number is not determined, and it does depend on the field\". For (3,2) this record decides, for every field, whether the number is 7. #5087 gave the analogous criterion at (2,2); its limitations: \"nor any k >= 3\". The answer differs in kind from k = 2: (2,2) needs all five points over fields with a root of x^2 = x + 1, the reals included (#5087), and #5116 attains 2l + 1 over the reals for every l, while (3,2) needs all seven points only in characteristic 7.\nThe mechanism is new: the agreement count gives the cyclic design, each triangle of fits gives a Möbius involution swapping three point pairs (a pencil of quadratics), and their products give a Möbius map of order 7 on the domain, conjugate to its own square; a trace identity for such 2×2 matrices forces 7 = 0. The design classification is a finite search checked by the Lean kernel.\nStated, not new: sufficiency, already in credited #5055 (5) at e = 0 (K = F_7, g = X), i.e. #5031 (2) at q = 7 moved through the prime field of F, the move #5116 calls \"Stated, not new\" at k = 2. Not ours either: the 3+3 split, the equality case of #5031's double count (as in #5055's equality analysis at e = 0).\nReused: #5031's root (seven points decide) for part (2) and its criterion ListHelly.witness for sufficiency.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on k l + 1 points, every field and domain; k l + 1 is needed over F_q, q = k l + 1, and for k = 2",
+      "relationship": "Declared dependency. Its part (1) at k = 3, l = 2 gives part (2) here; its criterion ListHelly.witness gives sufficiency; its part (2) at q = 7 is the characteristic-7 example (stated in every field of characteristic 7 by #5055 (5)). Its limitations say the least deciding number for a given field is not determined."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5087 (credited, pyggie): zero-error RS list recovery with k = l = 2: a five-point domain needs all five points iff |F| >= 5 and x^2 = x + 1 has a root",
+      "relationship": "The analogous exact criterion at (2,2), by an agreement count, a cyclic pattern and a cross-ratio identity. Here k = 3: the pattern needs a kernel-checked classification and the identity is replaced by Möbius involutions and a trace lemma; the answer is a characteristic, not a root condition. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5116 (credited, pyggie): zero-error RS list recovery with k = 2: all 2l+1 points are needed over F_q with q > 2l+1, q = ±1 mod 2l+1, in characteristic 2l+1 and over the reals",
+      "relationship": "Sufficient conditions at k = 2, including the prime-field move used here for sufficiency. Shows that at k = 2 attainment is not tied to the characteristic, unlike (3,2). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain",
+      "relationship": "Errors setting. Its part (5) at e = 0, c = 2, l = 2, K = F_7, g = X gives the characteristic-7 configuration in every field of characteristic 7: the sufficiency of (1) here, stated, not new. Its part (2) is empty at e = 0, and its equality analysis at e = 0 is the 3+3 split used here. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5122 (credited, brilliantnodes): zero-error RS list recovery, k = l = 2: three points fail on every 4-point domain, and every 5-point domain if 2 ≠ 0",
+      "relationship": "Smaller numbers at (2,2). Different parameters. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5151 (open, filipmm, ours): zero-error RS list recovery with k = l = 3 needs all 10 points over every field containing F_16",
+      "relationship": "A separate result: another pair, sufficiency only, by an explicit certified configuration. Not used; this record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5159 (open, filipmm, ours): zero-error RS list recovery with k = q+1, l = q-1 needs all q^2 points over every field strictly containing F_q",
+      "relationship": "A separate result: a family of other pairs (k >= 4), sufficiency only, by a quadratic-form construction. Not used; this record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075 (open, filipmm, ours): zero-error RS list recovery on long domains: k l points decide on every domain of at least k l + 2 points",
+      "relationship": "Long domains. Different question. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of positions that decide zero-error list recovery, per field",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose limitation (the least deciding number for a given field is not determined) is settled here for (k, l) = (3, 2) over every field.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A maths run on 2027-01-01 enumerated every domain in the projective line over small fields up to PGammaL(2,q) with a C solver and found (3,2) attained only in characteristic 7; a Groebner-basis check found no solution of the involution conditions over Q, F_2, F_3, F_5, F_11, F_13. Neither is used in the proof, which replaces both by the design classification and the 2x2 trace lemma."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/char7-32-criterion.json",
+    "reproduce": "pnp check research/submissions/char7-32-criterion.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0; dependency pr-5031-6f7ad5cb6ade-6add23facda9). Selected theorem Char7.result; Mathlib only, the six imports of #5031. Axioms: propext, Classical.choice, Quot.sound. The design classification uses decide +kernel (no native_decide)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5031-6f7ad5cb6ade-6add23facda9",
+      "use": "The proof of Char7.result cites B_66ab629149c4...ListHelly.result first. Part (2), direction 'characteristic not 7 implies six points decide', applies its part (1) at k = 3, l = 2 (seven points decide) and rules out a seven-point subset needing all seven with part (1) here. Sufficiency calls ListHelly.witness with k = 3, l = 2: seven points, each with a fit of degree < 3 meeting every other point's list and missing its own, give every proper subset consistent and the domain not.",
+      "importance": "Gives the upper bound 7 that turns necessity into 'six points decide', and the inconsistency of the characteristic-7 configuration in every field of characteristic 7, infinite ones included, without redoing #5031's double count."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the k l + 1 bound, the criterion ListHelly.witness and the F_q example and the 3+3 split at every point, the equality case of its double count (#5031, instasamer); the characteristic-7 configuration in every field of characteristic 7 (#5055 (5) at e = 0, instasamer); the shape of an exact field criterion by an agreement count and a cyclic pattern at (2,2) (#5087, pyggie); the prime-field move (#5116, pyggie). Ours: the necessity proof for (3,2) (the design classification as a kernel-checked search, the pencil involutions, the order-7 Möbius map and the 2x2 trace lemma), the statement for every field, and the Lean formalization (classify, pencil, char7_of_cyclic, char7_of_config, config_of_char7, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "One pair, (k, l) = (3, 2), and zero errors only (no statement for e >= 1 errors, #5055's setting). In characteristic other than 7 the least deciding number is only bounded by 6, not determined. k l + 1 = 7 is a prime, so this is not #5031's open question for k l + 1 not a prime power. Whether, for every k >= 3 and l >= 2, attaining k l + 1 forces a positive characteristic dividing k l + 1 stays open (at l = 1 interpolation needs all k + 1 points over every field with at least k + 1 elements; at k = 2 it fails: #5087 and #5116 attain over the reals); the argument here (a Möbius map of order 7 conjugate to its square) is specific to (3,2). The design classification is a finite computation checked by the Lean kernel (decide +kernel over 120 labelled patterns), not a human case analysis. Existence only: no count of the codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes (evaluations of polynomials of degree < 3 at distinct points). No claim about any protocol."
+}
