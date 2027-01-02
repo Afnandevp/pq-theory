@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Counting repeated STIR shift queries beyond the Johnson radius",
+  "claim": "Take disjoint injective evaluation domains of sizes n and N over a finite field. Fix words g and f on them. Every polynomial of degree at most d agrees with f on at most b < N sites. Draw s points from the M points outside the first domain. Answers may depend on this whole tuple. Then draw t sites from the second domain and use their f values. Both draws are ordered with replacement. Let T be the union of sampled points. Count a pair of tuples once in B if one interpolant on T gives every required answer and the function quotient of g agrees at a or more sites with a codeword of dimension parameter d+1-|T|. For a <= n, s <= r < s+t <= d and a^2 > n*(d-r), set J = floor(n*(a-d+r)/(a^2-n*(d-r))). With (x)_r the falling factorial, N^s*(b)_r*B <= M^s*b^(s+t)*(N)_r*J. Thus under independent uniform draws the probability is at most J*(N)_r/(b)_r*(b/N)^(s+t).",
+  "novelty": "After i distinct exterior sites the proof assigns weight (N-i)!*(b)_i. A repeat keeps the weight, and at most i choices repeat. One inequality controls the sum of the new weights for either sampling domain. We average the first block separately so that no answer is fixed before the whole block is known. During shifts we stop at r distinct sites. The difference of two lifts vanishes there. Grouped Johnson at degree d-r now bounds the remaining tuples without an initial list bound. For (n,N,d,a,b,s,t,r) = (4096,1024,255,960,516,3,180,31), the denominator changes from -122880 to 4096 and J = 736. The bound is below 2^(-140). Over the field of size 65537 take f to evaluate the monic product of linear factors at b shift sites. Its difference with any degree-at-most-d polynomial has degree b. With g and the answers zero, shifts confined to those b sites pass. The numerical example lies outside STIR Lemma 5.4's distance regime (49/64 > 3/4), while the standalone count holds.",
+  "limitations": "One disjoint-domain quotient test before degree correction. The bound on s+t is an extra condition, not a consequence of the STIR repetition bound alone. Conflicting repeated answers reject. The first block can be empty, and the probability estimate can exceed one. No claim about folding, round composition, optimality or full protocol soundness. The numerical example illustrates the general theorem and is not a separate Lean claim.",
+  "research_direction": "Summit T5: Reed-Solomon list bounds beyond the Johnson radius for the STIR shift challenge.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5be1dd9df8aa533f11ee95fc6be102a2d378a0d2/research/submissions/parallel-qrom-stir-bcs-soundness-tight.json",
+      "relationship": "The parallel QROM and BCS analysis of STIR budgets out-of-domain collisions and shifts separately under list assumptions. This theorem counts one earlier joint event, without a list parameter or a compilation claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a7e7f5eab54af55237129a30f786ea20ef0a8b3b/research/submissions/stir-adaptive-punctured-shift-quotient-soundness.json",
+      "relationship": "Adaptive punctured STIR includes degree restoration and counts continuation supports. Here both kinds of draws can hit the same site. We count ordered tuples before correction and let fresh shifts supply missing common roots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/eaa7045ed5544bfed28da6b54290b748cc799775/research/submissions/t5-whir-quotient-constraint-folding-multiround-soundness.json",
+      "relationship": "Multipoint quotient lifting and constraint folding do not count repeated shifts at a random stopping point. The archived [unquotient identity](https://github.com/MuncleUscles/pq-theory/blob/614c15bf7492b3b2d6ce8f7682c364d469b20c17/reports/pr-3899-43dfc29d91d8-350de5433af7.json) also concerns the lift alone. We use it to label each successful continuation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f464cf8986c3e436167c7954d6a7ada5b4fbb0da/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Disambiguation charges pairs for matching exterior draws. [Affine batching](https://github.com/MuncleUscles/pq-theory/blob/22c2b70f5e88d79b9fe921c7dea6c4767353bf69/research/submissions/independent-mca-from-affine-line-exact.json) concerns agreement after taking combinations of words. Here one polynomial must meet the answers, shifts and agreement threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a0f24c5032aa24837d9c31dae0d73b04d42886a5/research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json",
+      "relationship": "Shortening on received-word columns reduces the domain and agreement threshold. Exterior constraints leave both unchanged. [Weighted list recovery](https://github.com/MuncleUscles/pq-theory/blob/b10fc14e636342804dc2e5078260b4f19dc40a19/research/submissions/rs-weighted-list-recovery-beyond-johnson.json) weights interpolation conditions rather than random query histories. The archived [residual-degree substitution](https://github.com/MuncleUscles/pq-theory/blob/614c15bf7492b3b2d6ce8f7682c364d469b20c17/reports/pr-4763-6c0f00e80017-1cd8e2537a76.json) and [packing argument](https://github.com/MuncleUscles/pq-theory/blob/614c15bf7492b3b2d6ce8f7682c364d469b20c17/reports/pr-2587-95f6e93f8292-87c61c6a131b.json) do not control the time to collect distinct random constraints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0963a6c75cea83eea692e19ac6423ef1866b6e8d/research/submissions/t5-whir-list-free-johnson-ood.json",
+      "relationship": "The list-free WHIR result counts collisions on full-field blocks when a^2 > n*d. The present quotient count only needs a^2 > n*(d-r). Its witnesses can depend on the shifts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/9d52e11d1bdda46b767fb61c947dbad17a542212/research/submissions/t5-stir-ood-collision-exact-frontier.json",
+      "relationship": "STIR collision frontier and [earlier report](https://github.com/MuncleUscles/pq-theory/blob/614c15bf7492b3b2d6ce8f7682c364d469b20c17/reports/pr-4545-50a20245c65f-5f73e18c4010.json) deduct forced interior roots from a pair budget. The [sharp list example](https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/submissions/t5-stir-ood-sharp-list-factor.json) attains the Johnson cap under divisibility, field-size, and agreement-block (L*a <= n) hypotheses. The [subfield orbit bound](https://github.com/MuncleUscles/pq-theory/blob/308a6c08b7a74a8ed7831b677c7b5dc567f55a37/research/submissions/t5-stir-subfield-ood-orbit-law.json) also removes list dependence via sampled-root count but addresses pair collisions rather than joint quotient success. We test a second word on fresh shifts and deduct exterior roots."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/0dff5590c8f90e4849782d922f5b28b5704fdad9/ArkLib/ProofSystem/Whir/Security/Sample.lean",
+      "relationship": "Quang Dao separates WHIR sample collisions from [position tests](https://github.com/Verified-zkEVM/ArkLib/blob/4d2c7d20efcea4ec1eb958808fe047dc7913c7f1/ArkLib/ProofSystem/Whir/Security/Positions.lean) for a remaining candidate and [composes the stages](https://github.com/Verified-zkEVM/ArkLib/blob/ec860208d763710c3be5d4f10ab6807befc777cb/ArkLib/ProofSystem/Whir/Protocol/ReadSecurity.lean#L158-L166). This STIR bound allows many remaining candidates and counts the two blocks jointly."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/MainThm.lean#L21",
+        "title": "ArkLib: STIR Section 5 targets",
+        "authors": [
+          "Poulami Das"
+        ],
+        "relationship": "The [target revision](https://github.com/Verified-zkEVM/ArkLib/blob/83ce5504778330720ebba90a104e3ce27f89f61a/ArkLib/ProofSystem/Stir/MainThm.lean) separates the exterior and shift errors. We count a pre-correction event using [the actual complement](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean#L40).",
+        "priority_evidence": "The [parameter test](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/ProofSystem/Stir/MainThm.lean#L150) instantiates the repetition conditions. The [later target file](https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/ProofSystem/Stir/MainThm.lean) provides the comparison after the pin."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/Quotienting.lean#L158",
+        "title": "ArkLib: polynomial and function quotienting",
+        "authors": [
+          "Mirco Richter",
+          "Poulami Das"
+        ],
+        "relationship": "The [quotient revision](https://github.com/Verified-zkEVM/ArkLib/blob/7717f73cd09e5a6b8952ff00bdfccc158330bcac/ArkLib/ProofSystem/Stir/Quotienting.lean) supplies the function quotient and reverse lift. We recover a [Reed-Solomon polynomial](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L215) from each passing codeword.",
+        "priority_evidence": "The [quotient test](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/ProofSystem/Stir/Quotienting.lean#L38) checks evaluation at embedded points. We transfer [agreement](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/Distance.lean#L177) off the sampled set."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean#L248",
+        "title": "ArkLib: pairwise-intersection incidence bound",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The [floor revision](https://github.com/Verified-zkEVM/ArkLib/blob/f3040aa0fb06d044fcaaae343c5632a775871aad/ArkLib/Data/Finset/PairwiseIntersection.lean) bounds labelled families. We use [agreement sets](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean#L71) and [polynomial collision counting](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/PointCollision.lean#L99) to verify the intersection condition.",
+        "priority_evidence": "The [floor test](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/Finset/PairwiseIntersection.lean#L44) predates this stopping argument. The resulting factor is the [integral Johnson bound](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean#L35)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/QueryCount.lean#L70",
+        "title": "ArkLib: counting query vectors and bad challenges",
+        "authors": [
+          "Tom Wambsgans",
+          "scaraven",
+          "Quang Dao"
+        ],
+        "relationship": "The fixed-set count gives at most b^u suffixes per lift. Before stopping we [split by the first draw](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Fin/BigOperators.lean#L46) instead.",
+        "priority_evidence": "The [query revision](https://github.com/Verified-zkEVM/ArkLib/blob/c77f0072208e9d4e90bf50b70e5b5727786531c9/ArkLib/Data/Finset/QueryCount.lean) and [tests](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/Finset/QueryCount.lean#L40) already include repeated queries and the empty tuple."
+      }
+    ],
+    "discovery_basis": "The new argument is the two-block weighted count. A set of common evaluations grows until the grouped bound applies, or the tuple ends. The decreasing weight covers both cases. The cited library results supply interpolation, quotient recovery, root counting and finite set estimates. Discovery searched pinned ArkLib STIR modules and pq-theory records, without exhausting all non-RS quotient geometries."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stir-shift-queries-beyond-johnson.json",
+    "reproduce": "Run pnp check research/submissions/stir-shift-queries-beyond-johnson.json --lean to verify StirShiftQueries.result."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the counting argument, formalized the proof and checked prior work with AI assistance."
+  }
+}
