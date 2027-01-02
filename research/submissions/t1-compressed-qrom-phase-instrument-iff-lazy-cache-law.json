@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: The joint output and lazy cache law characterizes a classical phase in the compressed QROM",
+  "claim": "Two randomized adaptive classical phases have equal compressed quantum random oracle instruments if and only if their outputs and final physical caches have the same joint distribution in the lazy classical simulation from an empty cache. Instrument equality holds on the full workspace and database, including entangled inputs. It is also equivalent to equality of all unnormalized joint output branches from one chosen workspace basis state and the empty database. Logical queries are routed before caching, so distinct inputs may share a physical address.",
+  "novelty": "A phase that discards a read can have the same output as one that skips the read. The two can differ on coherences between tables with different answers. Each branch map is a mixture of cache projections, weighted by the joint probabilities times N to the number of cached addresses for N possible answers. A miss adds one factor of N and a hit adds none. For each cache, complete its holes with two distinct defaults. The decompressed matrix entry between those tables sums exactly the weighted masses of its subcaches, up to a common nonzero factor. Induction in the extension order then recovers each individual probability. Thus a classical joint-law proof suffices for replacing a phase between quantum calls, and the internal state criterion is necessary as well.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/65283b991667fd82784ad0ab5f28990ce17afcd6/research/submissions/t14-compressed-qrom-minimal-branch-tests.json",
+      "relationship": "Minimal branch tests detect vanishing on attainable columns. Here pairs of total tables determine the numerical mass of every partial cache, not just support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/468c4dd213ccd78c4c287ee5a1dc6e07bf5b534f/reports/pr-4351-2649775dde47-40406916058a.json",
+      "relationship": "This archived report treats distinct-address projector products and uniformity. Repeated reads of a single recorded answer are treated at https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/RecordedAnswer.lean#L141-L171. Neither inverts a mixture over unknown final caches."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8f312197ad7b039a49a49a520a32e68b377f4e5f/research/submissions/t1-basis-read-block-projector-rank-exact-frontier.json",
+      "relationship": "The projector rank result and the single-read Gram analysis at https://github.com/MuncleUscles/pq-theory/blob/1963c16b5ac02c325572c313a510d39b80560aeb/research/submissions/basis-read-kraus-gram-frontier.json concern a fixed read. I compose the blocks along adaptive branches, allowing aliases and fresh coins."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/468c4dd213ccd78c4c287ee5a1dc6e07bf5b534f/reports/pr-3006-1e822d7112f5-4581e4f4a2cb.json",
+      "relationship": "This archived comparison varies fixed tables for routed phases. The present theorem varies programs in the compressed runtime. The local inverse at https://github.com/MuncleUscles/pq-theory/blob/c89737dd8b0d93d45e51b325d589d39d1f8d6918/research/submissions/local-table-inverse.json recovers operators on total tables rather than a law on partial caches."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/07474db802da0a2fa0c13727c29d02c553799157/research/submissions/qrom-freeze-classical-transcript.json",
+      "relationship": "Freezing a specified transcript differs from determining all final cache probabilities. Archived replay and overlay reports concern transcript consistency and cache algebra: https://github.com/MuncleUscles/pq-theory/blob/468c4dd213ccd78c4c287ee5a1dc6e07bf5b534f/reports/pr-3409-9af3cc818b13-541964345b5e.json and https://github.com/MuncleUscles/pq-theory/blob/468c4dd213ccd78c4c287ee5a1dc6e07bf5b534f/reports/pr-4205-9d52b20725f3-b5e08504f4c8.json."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bda7c3bd06a4d5aa911b79b7a221d787d9af17bd/research/submissions/t1-compressed-query-response-record-joint-law-exact-frontier.json",
+      "relationship": "The measured one-query law concerns a response and a database record. Here joint states retain off-diagonal entries for arbitrarily many adaptive reads. Projector rechecks at https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Extraction.lean#L58-L105 do not determine these mixture coefficients."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/ae52d9b58f2fd8805c3214daecb876829e565ea7/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean#L129-L135",
+      "relationship": "Post-pin classical commutation preserves a joint law for swaps. See also bounded observations at https://github.com/Verified-zkEVM/VCVio/blob/45eaecd613a64fd6a08c4fcfc10f38cc7d7ffe96/VCVio/OracleComp/QueryTracking/RandomOracle/Observation.lean#L208-L212 and balanced routing for output comparisons at https://github.com/Verified-zkEVM/VCVio/blob/64f85131a796386927fd5bc38c10c7da5ddf7af9/VCVio/OracleComp/QueryTracking/RandomOracle/SharedRouting.lean#L191-L198. Here the joint cache law is both necessary and sufficient for instrument equality."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/ExpectedFreshQuery.lean#L25-L37",
+      "relationship": "The pinned eager and lazy logged law and the classical swaps at https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean#L107-L130 are classical distribution results. They do not compare the action on an incoming quantum database."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library theorems for classical phases between quantum calls.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalPhase.lean#L29-L81",
+        "title": "Classical random-oracle phases inside a quantum program",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Defines the phase and evaluates it on fixed functions. A routed caller is https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/SLHDSA/SHAKE128s/Quantum/Runtime.lean#L154-L158.",
+        "priority_evidence": "Pinned Lean source at 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/BasisRead.lean#L55-L58",
+        "title": "A basis read of the compressed random oracle",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Provides the conjugation formula for one physical read. The proof here tracks its effect on a cache projection.",
+        "priority_evidence": "Pinned Lean source at 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Conjugation.lean#L116-L124",
+        "title": "Conjugation, amplification and projections",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Composition of conjugated diagonal projectors intersects the two agreement tests.",
+        "priority_evidence": "Pinned Lean source at 5ecbeec205ce3e9e4a5b7cb900c181884856ba19."
+      }
+    ],
+    "discovery_basis": "The audit compared merged theory submissions through b10fc14e636342804dc2e5078260b4f19dc40a19, archived evidence, open work and later library changes. Open comparisons on repeated reads, cache algebra and parallel advice domination do not characterize an adaptive instrument by a joint law. Checked the pinned examples for adaptive coins, joint measurement and aliases at https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/Quantum/ClassicalRandomized.lean#L28-L87, https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/Quantum/Compressed.lean#L187-L212 and https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/RandomOracleRouting.lean#L45-L52. The two-completion inversion was developed for this equivalence. No exhaustive literature or priority claim is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-compressed-qrom-phase-instrument-iff-lazy-cache-law.json",
+    "reproduce": "Run pnp check research/submissions/t1-compressed-qrom-phase-instrument-iff-lazy-cache-law.json --lean with the pinned pq-theory Lean 4.36.0 verifier for result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the weighted cache expansion, the two-completion inversion and the Lean proof with AI assistance."
+  },
+  "limitations": "The physical address space is finite and may be empty. The answer type is a finite nontrivial additive abelian group with a certified uniform sampler. With one possible answer a discarded read could change just the cache. The comparison uses internal joint states, not external access to the private register or equality of output probabilities alone. It recovers neither query order nor multiplicity and proves no security bound for a concrete hash or signature scheme."
+}
