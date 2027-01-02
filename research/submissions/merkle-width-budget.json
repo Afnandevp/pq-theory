@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Bound shared-ROM Merkle multi-extractability from terminal verification widths and binary fan-in",
+  "claim": "Wave.result derives the honest verifier overhead in the pinned VCVio shared-ROM multi-extractability game. For every supported list of at most C terminal opening claims, suppose their pruned jobs admit positive-latency completion times through D slots, with at most w(i) completions in slot i across the list. Slots start at index 0. The certified verifier bound is B = sum over i < D of min(w(i), C * 2^(D-i-1)). It enters the native multiCheckpointROMErrorNumerator(rounds * nodes, rounds, B, q) divided by Nat.card Y for the full HasAnyCheckpointExtractionDisagreement event. Here q is the global adversarial prefix bound and nodes is the per-checkpoint node cap. Individual release times and additional delays are allowed. No separate honest query bound or uniform full-skeleton charge is assumed. The proof counts each occurrence of a repeated claim.\nFor the same compiled opening, with injective physical keys within its skeleton, we also certify the earliest unconstrained time of every job and give an executable snapshot interpretation. Jobs may be permuted before grouping. Each callback reads and writes its local digest and metadata. At every barrier each slot equals either its initial or its final value according to its completion time. After the root deadline the emitted jobs permute the original jobs, and both the acceptance bit and entire file agree with simulateQ of the native verifyOpening.",
+  "novelty": "A width envelope alone charges all slots at their stated capacity. A skeleton ceiling alone charges every opening for a full tree. At slot i every finished job still has to feed its own root over at most D-i-1 later layers. The two child deadlines give a binary bound for each pruned tree, including literal siblings and zero-query leaves. A permutation proof accounts for every actual oracle call once. Transposing the dependent claim list and the rows lets us clip the aggregate capacity separately in every slot before summing. With C=1, D=4 and width 4 the charge is 11, versus a rectangular 16 or the 15 internal nodes of a 16-leaf skeleton. For node budget 31, one checkpoint and q=16, the pinned numerators for these three charges are 957, 1112 and 1081 respectively. The implementation result removes any exchange hypothesis by proving fresh destinations from typed addresses and tracking every snapshot.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/StrongBound.lean#L590-L611",
+      "relationship": "Uses the pinned uniform-shape theorem with a derived verifier budget to bound all three native disagreement events. The adversarial prefix and checkpoint budgets stay unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/ResourceBounds.lean#L202-L242",
+      "relationship": "The upstream count specialization charges every claim at a uniform skeleton ceiling. We discharge HasVerifierQueryBound directly from the row widths and the fan-in of the actual pruned jobs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5096",
+      "relationship": "Bounds the commitment and terminal adversarial query schedule for runFromEmptyThen with verifierOverhead supplied separately. We bound that distinct honest verifier term using the actual opening claims."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Computes the multi-checkpoint numerator for supplied budgets. Here the value inserted for the verifier budget is derived before that arithmetic step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5132",
+      "relationship": "The indexed title concerns the maximizer and monotonicity of the numerator. The new argument bounds the honest jobs entering that numerator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5206",
+      "relationship": "Our earlier tape minimizes child exchanges for a depth-first stack under a local exchange condition. The current construction admits interleaving, proves file equality under address-local state, and discharges a native ROM security accounting premise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3140",
+      "relationship": "Relates structural query count to selected leaves. We partition the actual calls by certified completion time across a supported list and apply the resulting cap in the multi-extractability game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Relates batch acceptance to cache evaluation. Here arbitrary verdicts and local states are preserved at the native complete-query interface, and the probability conclusion uses the full shared-ROM game."
+    }
+  ],
+  "research_direction": "T1 Merkle multi-extractability with a support-wise honest verifier budget from scheduled pruned openings.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/StrongBound.lean#L590-L611",
+        "title": "Strong multi-extractability bound",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Uses the pinned uniform-shape theorem with a derived verifier budget to bound all three native disagreement events. The adversarial prefix and checkpoint budgets stay unchanged.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/ResourceBounds.lean#L202-L242",
+        "title": "Support-wise verifier and opening-count bounds",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The upstream count specialization charges every claim at a uniform skeleton ceiling. We discharge HasVerifierQueryBound directly from the row widths and the fan-in of the actual pruned jobs.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Game.lean#L40-L92",
+        "title": "Stateful Merkle multi-extractability game",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Uses the actual dependent terminal claims, their honest verifier costs and the support of the terminal opening program.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/BatchExtractability.lean#L40-L79",
+        "title": "Batch verification with a complete query model",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The executable stateful interpreter is compared directly to simulateQ on this verifyOpening. Query construction and address projection use the native NodeQueryModel.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Checked cached open and recorded theory titles for multi-checkpoint budgets, query schedules, widths, batch verification and Merkle multiproofs. Read the archived initialized schedule and exact numerator records, the earlier stack compiler, and the pinned StrongBound, ResourceBounds, Game, Potential, BatchExtractability and addressed verifier modules. This bounded search cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-width-budget.json",
+    "reproduce": "Run pnp check research/submissions/merkle-width-budget.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check Wave.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Compiled pruned jobs, proved the binary completion envelope, transposed the claim and time counts, and applied the native multi-extractability theorem. Proved the independent snapshot implementation against simulateQ on the same verifier syntax. Reused the pinned VCVio game and bound directly. No research artifact is imported."
+  },
+  "limitations": "The ROM theorem assumes the displayed support-wise schedule certificate for all private and extractor states, including unreachable states. It does not give an unconditional improvement for unrestricted openings. Identical claims share a clock in a certificate and are charged separately. Width counts completions, not simultaneous occupancy of variable-duration hardware. The earliest assignment respects dependencies and release times but need not satisfy the width envelope. Finding a width-feasible schedule, host cost and memory are outside the theorem. Injectivity is required only for the implementation result, which compares deterministic address-local handlers including arbitrary metadata. The probability conclusion uses the original sequential shared-ROM experiment. There is no distributional equivalence claim for general reordered effectful oracles or quantum security claim."
+}
