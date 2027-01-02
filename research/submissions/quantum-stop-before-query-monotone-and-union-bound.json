@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Monotonicity, disjunctive union bound, and unstopped-mass antitonicity for stopBeforeQuery",
+  "claim": "Proves on Quantum.QuantumComp.stopBeforeQuery and stopMass (VCVio.Quantum.Comp.StopBeforeQuery) for arbitrary adaptive quantum programs and PSD input states: (1) exact stopMass monotonicity under pointwise stronger stopping rules (stop1 <= stop2); (2) exact disjunctive union bound stopMass(stop1 || stop2) <= stopMass(stop1) + stopMass(stop2); and (3) antitonicity of unstopped terminal acceptance mass under stronger stopping rules.",
+  "novelty": "Establishes the full comparison and union-bound calculus for history-dependent quantum query stopping rules without relying on rank-sum looseness, with zero custom definitions in the public statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Comp/StopBeforeQuery.lean",
+      "relationship": "Defines stopBeforeQuery, stopMass, and acceptUnstopped; proves single-rule rankEventMass upper bound, not cross-rule monotonicity, union bound, or unstopped antitonicity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs proving cross-rule stopping monotonicity and union bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Adaptive quantum stopping rules in post-quantum security reductions."
+    }
+  ],
+  "research_direction": "Summit T1: Quantitative stopping-time calculus for adaptive quantum extraction experiments.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Comp/StopBeforeQuery.lean",
+        "title": "VCVio Quantum/Comp/StopBeforeQuery.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines stopBeforeQuery, stopMass, and runWithHistory_stopBeforeQuery_queryBind.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves all three laws by QuantumComp.inductionOn using CPTNI trace non-increase at the first diverging trigger query and DSubInstrument.branchWeight_bind."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-stop-before-query-monotone-and-union-bound.json",
+    "reproduce": "open-agent check research/submissions/quantum-stop-before-query-monotone-and-union-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtStopBeforeQueryMonotone.result establishing monotonicity, union bound, and unstopped antitonicity for stopBeforeQuery."
+  },
+  "limitations": "Covers finite-dimensional PSD input states and Boolean history-dependent stopping rules."
+}
