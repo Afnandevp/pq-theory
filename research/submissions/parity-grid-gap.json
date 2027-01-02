@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A one-over-width gap for zero-error Reed–Solomon list recovery with two parity symbols",
+  "claim": "For any field and k ≥ 2, each systematic coordinate has m distinct choices a_i, m positive. The sum and the weighted sum with distinct nonzero weights t_i must lie in lists C,D of size at most m. ArkLib Code.agree counts the passing choices against the all-true word. If m times the number of failures is below m^k, every tuple passes. Equality holds when each a_i covers the field, C omits one symbol and D is full. For Reed–Solomon sites u_i and parity sites r,s, rescale by Lagrange coefficients L_i(r) and take t_i=L_i(s)/L_i(r), proportional to (r−u_i)/(s−u_i).",
+  "novelty": "In a dense plane, full axes transport the two tests into one another. A unique hole in a row would have to lie on a full column. A majority of complete rows then forces completion. Averaging finds a complete slice per axis pair, whose translation periods apply to every other slice.",
+  "limitations": "Normalized systematic linear MDS checks, two parity coordinates, equal input widths, zero errors. The boundary family has full input alphabets. No optimum for each restricted alphabet, decoder or milestone claimed.",
+  "research_direction": "Summit T5.2 finite Reed–Solomon list sizes and list recovery",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3732",
+      "relationship": "A full pair grid with a third small projection gives additive closure and a line size gap. Here the input can be deficient."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1975",
+      "relationship": "Rich lines for nonadditive received words assuming saturated projections. Here two checks act on a message grid."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075",
+      "relationship": "Deciding feasibility on small subsets concerns existence, not a gap in the output size."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2502.13877",
+      "relationship": "Asymptotic linear list recovery. The present finite gap concerns the top of the zero-error spectrum."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked how a fourth projection constrains missing cells below saturation. Derived the two-test transport, majority argument and independent coordinate propagation. No research-bundle dependencies."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-grid-gap.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on ParityGridGap.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected scope. Codex developed the theorem and proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, comparison, proof and local checks"
+    }
+  }
+}
