@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Single-seed WHIR disambiguation of product-encoding univariate-multiplicity (umCode) local subspace spans via Wronskian adapted bases",
+  "claim": "Over any finite field F and finite index set ι with 2^c <= ringChar F, let E : Whir.ProductEncoding F c ι be a WHIR product encoding of message length k = 2^c and let V : ι -> Submodule F (Fin s -> F) be local linear subspaces with total dimension B = ∑ i, finrank_F (V i). Under the strict budget B * (s - r) + (r + 1) * (k - (r + 1)) < (r + 1) * a * (s - r), let L be the set of messages m : Fin k -> F represented by a polynomial p of natDegree < k (matching E.evalAt m everywhere) whose s-order univariate-multiplicity derivative jet (formalized directly via Mathlib's Polynomial.derivative^[j] over Whir.ProductEncoding) at E.dom i lies in V i at >= a indices i, let U = span_F(L), and let d = finrank_F U. A seed z ∈ F avoiding all E.dom i is bad if distinct m, m' ∈ U have a difference polynomial p of natDegree < k vanishing to order >= r (all j < r derivatives equal to 0) at z. Theorem PqTheoryUmCodeWhirOod.result proves: (1) d <= r; (2) if 0 < d, then (r + 1 - d) * bad.ncard + (s + 1 - d) * (d * a - B) <= d * (k - d); and (3) the s-free (slack-eliminated) bound a * (r + 1 - d) * bad.ncard <= B * (k - d) (holding unconditionally for all d, including d = 0).",
+  "novelty": "Extends single-seed WHIR local-subspace span disambiguation from multiplicative folded Reed-Solomon codes (pq-theory #4821) to product-encoding univariate-multiplicity codes (umCode derivative jets over Whir.ProductEncoding) with a classical Wronskian + Taylor-filtration adapted-basis proof engine under 2^c <= ringChar F. Establishes strictly sharper bounds than #4821: bad-seed multiplicity (r + 1 - d) per bad seed, Wronskian degree ceiling d * (2^c - d), and derived s-free bound a * (r + 1 - d) * bad.ncard <= B * (2^c - d). Also verified zero overlap against recent pq-theory T5 PRs including #5223 (WHIR OOD block rank tail) and #5247 (WHIR interleaved word injectivity).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4821",
+      "relationship": "Proves single-seed WHIR local-subspace span disambiguation for multiplicative folded Reed-Solomon codes (bad-seed weight 1, degree ceiling d*(k-1)). This result extends the method to univariate-multiplicity derivative jets (umCode) over Whir.ProductEncoding with a Wronskian + Taylor-filtration proof engine and strictly sharper bounds (r+1-d)*bad.ncard and d*(2^c-d)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean",
+      "relationship": "Imports Whir.ProductEncoding (defined in ArkLib/ProofSystem/Whir/ProductEncoding.lean) and proves ProductEncoding.card_evalAt_agree_le, used to establish injectivity of the polynomial representation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Uses adapted bases for folded-code root multiplicity. Here the Wronskian + Taylor-filtration engine handles derivative jets and jointly charges internal subspace hits and exterior bad seeds."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson univariate-multiplicity (umCode) subspace list recovery and single-seed WHIR OOD disambiguation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Jointly charges local derivative-jet subspace hits and exterior jet-vanishing seeds in a single polynomial Wronskian via Taylor-filtration adapted bases over Whir.ProductEncoding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-single-seed-umcode-ood.json",
+    "reproduce": "Verify PqTheoryUmCodeWhirOod.result with the pq-theory Policy v7 Lean 4.36.0 verifier against policy SHA 35337bf53ade61ccc7e6b1667cd6d2b66e974588c2bbdf0c4485955477daecad. Locally compiled with Lean 4.36.0 (--trust=0 -Dprofiler=true) against ArkLib@08dd9464 and Mathlib@fc4f59e5: 0 errors, 0 warnings, 0 _private.* declarations, 0 *.splitter, 0 upstream *.eq_*, 0 unsafe/partial, levelParams=[], canonical S-expr 23,881 B (< 32,768 B limit), axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and proved PqTheoryUmCodeWhirOod.result using a Wronskian and Taylor-filtration adapted-basis proof engine with zero self-definitions in the statement, zero _private.* declarations, and standard axioms only."
+  },
+  "limitations": "Requires finite field characteristic satisfying 2^c <= ringChar F (when ringChar F = p < 2^c, X^p has identically zero derivative, breaking Wronskian non-vanishing and jet-to-root-multiplicity charging). Local subspaces V_i are linear and fixed prior to sampling. The strict budget forces r < s and a > 0; when d = 0 there are no bad seeds. Does not give an efficient decoding algorithm or full WHIR protocol soundness."
+}
