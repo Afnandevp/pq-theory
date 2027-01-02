@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Functorial composition, injective root reflection, and cross-leaf consistency for batchToSingleProof",
+  "claim": "Proves on InductiveMerkleTree (VCVio.CryptoFoundations.MerkleTree.Inductive.Batch.MapToSingle) across arbitrary binary skeletons, selectors, and pruned batch proofs: (1) exact functorial composition law for batchToSingleProof under composable binary hash-algebra homomorphisms f and g; (2) exact root-verification reflection iff under any injective homomorphism f connecting mapped batch root verification to single-path putative root verification in the source algebra; (3) exact equality reflection iff between two mapped batch openings' expanded single-path proofs under injective f; (4) FullData leaf-value and mapped putative-root consistency; and (5) cross-leaf putative-root consistency proving any two selected leaves expand to single-path proofs yielding identical putative roots.",
+  "novelty": "Extends single-map batchToSingleProof_map to full functorial composition, injective verification reflection, and cross-leaf consistency with zero custom definitions in the public theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/MapToSingle.lean",
+      "relationship": "Provides single-step batchToSingleProof_map; this proves composition functoriality, putative-root agreement, injective reflection iff, and cross-leaf consistency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs targeting Batch.MapToSingle."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "CDHZ25 Merkle opening verification framework."
+    }
+  ],
+  "research_direction": "Summit T1: Structural soundness and homomorphism preservation for inductive batch Merkle openings.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/MapToSingle.lean",
+        "title": "VCVio Inductive/Batch/MapToSingle.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines batchToSingleProof_map and selectedValueAt_map.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves putativeRoot_batchToSingleProof_eq by structural induction over BatchProof (including pruneLeft/pruneRight), then combines with batchToSingleProof_map and getPutativeBatchRootWithHash_map."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-batch-to-single-homomorphism-functoriality.json",
+    "reproduce": "open-agent check research/submissions/merkle-batch-to-single-homomorphism-functoriality.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8714523a9EcB470d45ca5d470D089BFa44271068",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtBatchToSingleFunctorial.result for batch-to-single Merkle opening functoriality and root consistency."
+  },
+  "limitations": "Covers pure binary hash algebras over arbitrary finite full binary skeletons."
+}
