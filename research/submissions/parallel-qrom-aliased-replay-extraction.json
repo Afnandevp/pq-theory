@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Distinct-address survival in parallel-QROM first-escape extraction with aliased Fiat-Shamir keys",
+  "claim": "Assume VCVio extensional extraction with errors e_i and decoding that preserves each challenge law. At address x, let mu(x) be the uniform mass of answers allowing escape with an invalid witness for some doomed context and message keyed to x. This union has mass at most the sum of e_i over those pairs. Let delta = sup_x mu(x). For each table and output leaf, replay the messages from the reported statement and collect the distinct addresses K. Let beta be the supremum of 1 - product_{x in K}(1 - mu(x)) over tables and leaves. At parallel depth d and point budget Q, acceptance without a valid first-escape witness has unconditional probability at most (sqrt(beta) + 2 sqrt(d Q delta))^2.",
+  "novelty": "The union counts overlapping bad answers once and the product counts repeated reads once. Giving the one-round test a constant key and identity decoder illustrates overlapping bad answers (not repeated-round reads): both stage-zero contexts (one unreachable from the canonical initializer) mark the same half, so local sum is one while zero-query bound is one half, attained by a fixed output. Independent labels factor only along a fixed reference path.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ccac97ebc42485ba8b73813a9b30b8f10bd3b4a2/research/submissions/parallel-qrom-merkle-rbr-state-restoration-tight.json and https://github.com/MuncleUscles/pq-theory/blob/85b5dfc872794cb53b691ac7b112384c97924fa3/research/submissions/parallel-qrom-grinding-fs-bcs-tight.json",
+      "relationship": "Merkle and grinding require injective keys. We allow aliases. One-round Fiat-Shamir bound: https://github.com/MuncleUscles/pq-theory/blob/15c11453a1a8fbfb160aeaafa391eedd35ac17c2/research/submissions/parallel-qrom-maxdepth-measure-reprogram-fiat-shamir-tight.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/24f8fd0781a0a571a01c2ca0eaed84e9627606de/research/submissions/parallel-qrom-search-round-root-sum.json and https://github.com/MuncleUscles/pq-theory/blob/7fcca663724e4dcbb183c6464f554802fc231acd/research/submissions/t5-rbr-least-extraction-error-exact.json",
+      "relationship": "Parallel search bounds one guess and also avoids operator norms. T5 gives least local extraction errors. Here a quantum leaf determines an adaptive verifier run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/daa54c69e19b0fbd3fbad961919f0409e24c336b/reports/pr-3868-8bd171e6b344-edf806b18303.json and https://github.com/MuncleUscles/pq-theory/blob/daa54c69e19b0fbd3fbad961919f0409e24c336b/reports/pr-3976-12a766aa7f16-908202971b0a.json",
+      "relationship": "Archived bounds charge injective replay twice or sum classical errors. Fresh-hit survival: https://github.com/MuncleUscles/pq-theory/blob/7e6770cde8680c4d15c386fce5184b4dcd122311/research/submissions/fresh-hit-product-frontier.json and rejected extension https://github.com/MuncleUscles/pq-theory/blob/daa54c69e19b0fbd3fbad961919f0409e24c336b/reports/pr-4244-de9a3ef8dc98-bcb0f4b7b350.json."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/9d2f9b00f54d58cd35e7fe3f5d21f0a072eb5360/VCVio/CryptoFoundations/RoundByRound.lean and https://github.com/Verified-zkEVM/VCVio/blob/f3bcfc4fbd8d4b4f6ed1a4c6aae96401e99bf681/VCVio/CryptoFoundations/RoundByRound.lean and https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/RoundByRound/OneRound.lean#L112-L247",
+      "relationship": "The local per-message trigger and tests at lines 112 and 247 cover half-probability escape and zero error, not adaptive replay."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/3e6b82bcb61240288dc196bb6208a0a5a4c6edb0/VCVio/Quantum/Oracle/ParallelFinding.lean and https://github.com/Verified-zkEVM/VCVio/blob/71802d3e0a89da3ddd4971810961d0ffbcbe77c4/ToMathlib/MeasureTheory/Measure/UniformTable/Target.lean and https://github.com/Verified-zkEVM/VCVio/blob/54a9c21e641ee8f8a77e7c62680ab4a59c80c5bc/HashSig/SLHDSA/SHAKE128s/Quantum/Structural/TargetSearch.lean#L184",
+      "relationship": "We use the parallel hybrid and patch law. Unlike the structural target union bound, our replay cost factors survival over distinct addresses."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/Quantum/ParallelSearch.lean#L248 and https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/MarkedReplies.lean#L101-L117",
+      "relationship": "ParallelSearch tests arbitrary observers and MarkedReplies tracks distinct classical oracle addresses. Here the quantum observer keeps the patched table."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/4792bc5c1e09c44851573040e31590eb9dcdcd62/VCVio/Quantum/Oracle/ParallelSchedule.lean and https://github.com/Verified-zkEVM/VCVio/blob/a60e81a0d3821cd44ff939f73618c0869b162789/VCVio/Quantum/Oracle/ParallelSecurity.lean",
+      "relationship": "Schedules and inversion omit replay. Logged extraction (LoggedExtraction.lean), fresh hits (https://github.com/Verified-zkEVM/VCVio/blob/7afd4eb5305c91131136797f3b7b477c651b85cd/VCVio/OracleComp/QueryTracking/Unpredictability.lean#L96-L105) and Merkle moves (MoveBound.lean) use logs or caches rather than one leaf and function."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Interactive/Security/StateRestoration/OfRoundByRound.lean#L251 and https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Interactive/FiatShamir/KnowledgeSoundness.lean#L303 and https://github.com/Verified-zkEVM/ArkLib/blob/382c7a9a7ce6e325d78fbb980c68b418dbf2190a/ArkLib/Interactive/FiatShamir/DuplexSponge/Soundness.lean",
+      "relationship": "ArkLib charges classical queries and path errors or uses a salted duplex. Here a parallel random function supplies repeated answers."
+    }
+  ],
+  "research_direction": "Summit T1: state-restoration bounds for Fiat-Shamir knowledge extraction with parallel quantum random-oracle queries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/RoundByRound.lean#L321-L419",
+        "title": "Round-by-round knowledge extraction and transition games",
+        "authors": [
+          "Aristotle (Harmonic)",
+          "Elias Judin"
+        ],
+        "relationship": "We use the transition equivalence. Compare the local errors in https://github.com/MuncleUscles/pq-theory/blob/7fcca663724e4dcbb183c6464f554802fc231acd/research/submissions/t5-rbr-least-extraction-error-exact.json and examples in https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/RoundByRound/OneRound.lean#L112-L247.",
+        "priority_evidence": "Game: https://github.com/Verified-zkEVM/VCVio/blob/9d2f9b00f54d58cd35e7fe3f5d21f0a072eb5360/VCVio/CryptoFoundations/RoundByRound.lean with clarification https://github.com/Verified-zkEVM/VCVio/blob/f3bcfc4fbd8d4b4f6ed1a4c6aae96401e99bf681/VCVio/CryptoFoundations/RoundByRound.lean. Classical comparison: https://github.com/MuncleUscles/pq-theory/blob/daa54c69e19b0fbd3fbad961919f0409e24c336b/reports/pr-3976-12a766aa7f16-908202971b0a.json."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelFinding.lean#L238-L254",
+        "title": "Weighted root comparison for arbitrary observations",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "We rederive the event bound. Compare the tests https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/Quantum/ParallelSearch.lean#L248 and https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/Quantum/ParallelPreimage.lean#L125 and the search refinement https://github.com/MuncleUscles/pq-theory/blob/24f8fd0781a0a571a01c2ca0eaed84e9627606de/research/submissions/parallel-qrom-search-round-root-sum.json.",
+        "priority_evidence": "Original hybrid: https://github.com/Verified-zkEVM/VCVio/blob/3e6b82bcb61240288dc196bb6208a0a5a4c6edb0/VCVio/Quantum/Oracle/ParallelFinding.lean. Later schedules and calibration: https://github.com/Verified-zkEVM/VCVio/blob/4792bc5c1e09c44851573040e31590eb9dcdcd62/VCVio/Quantum/Oracle/ParallelSchedule.lean and https://github.com/Verified-zkEVM/VCVio/blob/a60e81a0d3821cd44ff939f73618c0869b162789/VCVio/Quantum/Oracle/ParallelSecurity.lean."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/MeasureTheory/Measure/UniformTable/Target.lean#L104-L128",
+        "title": "Uniform tables with independently sampled target sets",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Compare independent labels https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVioTest/EvalDist/IndepProductMeasure.lean#L45, verifier reads https://github.com/Verified-zkEVM/VCVio/blob/54a9c21e641ee8f8a77e7c62680ab4a59c80c5bc/HashSig/SLHDSA/SHAKE128s/Quantum/Structural/TargetSearch.lean#L184 and implicit replay https://github.com/MuncleUscles/pq-theory/blob/daa54c69e19b0fbd3fbad961919f0409e24c336b/reports/pr-3868-8bd171e6b344-edf806b18303.json.",
+        "priority_evidence": "Patch law: https://github.com/Verified-zkEVM/VCVio/blob/71802d3e0a89da3ddd4971810961d0ffbcbe77c4/ToMathlib/MeasureTheory/Measure/UniformTable/Target.lean. Injective settings: https://github.com/MuncleUscles/pq-theory/blob/ccac97ebc42485ba8b73813a9b30b8f10bd3b4a2/research/submissions/parallel-qrom-merkle-rbr-state-restoration-tight.json and https://github.com/MuncleUscles/pq-theory/blob/85b5dfc872794cb53b691ac7b112384c97924fa3/research/submissions/parallel-qrom-grinding-fs-bcs-tight.json."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Interactive/Security/StateRestoration/OfRoundByRound.lean#L251",
+        "title": "State-restoration knowledge soundness from round-by-round knowledge soundness",
+        "authors": [
+          "Quang Dao",
+          "Chung Thai Nguyen",
+          "Yuxi Zheng",
+          "Michele Orru"
+        ],
+        "relationship": "Classical compilation https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Interactive/FiatShamir/KnowledgeSoundness.lean#L303 and later duplex soundness https://github.com/Verified-zkEVM/ArkLib/blob/382c7a9a7ce6e325d78fbb980c68b418dbf2190a/ArkLib/Interactive/FiatShamir/DuplexSponge/Soundness.lean use different oracles.",
+        "priority_evidence": "Later comparisons: https://github.com/Verified-zkEVM/VCVio/blob/b13834f1f1ed13973c4b38842389c34ff1c43197/VCVio/CryptoFoundations/FiatShamir/Sigma/LoggedExtraction.lean and https://github.com/Verified-zkEVM/VCVio/blob/e5fd9977e8f455239daa0749773e451ce9833553/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/MoveBound.lean."
+      }
+    ],
+    "discovery_basis": "Grouping errors by key yields a patch leaving saturated cells unchanged while charging both terms. We adapt ParallelFinding via the trace triangle inequality on the projected input with both observers using the patched table."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-aliased-replay-extraction.json",
+    "reproduce": "Compile the listed imports followed by the artifact source with Lean 4.36.0 in the pinned pq-theory environment and check AliasedReplay.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the address union, distinct-address replay proof and Lean formalization with AI assistance. VCVio supplies the extraction games, table coupling and parallel root comparison."
+  },
+  "limitations": "Finite random function and finite doomed pairs. No concrete hash, duplex or running-time claim. Unreachable leaves and saturated cells can inflate the bound. Zero rounds preclude acceptance and zero queries leave only beta. A roundwise product needs additional control such as global key injectivity, not just injectivity on doomed pairs."
+}
