@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Four agreements with constants: at most n^2/8 close seeds, sharp at every even length",
+  "claim": "For a dimension-one Reed-Solomon pencil u+zv with no pair (u,v) occurring three or more times, encode the pairs occurring once and twice by disjoint sets s,d and put n=|s|+2|d|. Over any field, for every finite set Z of seeds each agreeing with some constant at four or more sites, counted by ArkLib Code.agree with the same constant at each seed: (1) 24|Z| <= 2|s|(|s|-1)+10|s||d|+12|d|(|d|-1); (2) hence 8|Z| <= n^2; (3) at equality in (1) every seed has fiber type (4,0), (2,1) or (0,2) in the singleton and double classes; (4) the refined budget is attained at every even length n=2m over the rationals, with s empty, |d|=m, exactly m(m-1)/2 seeds and exactly two double agreements at each seed, so the coefficient 1/8 cannot be improved.",
+  "novelty": "Merged #5192 closes threshold three with pair weights that make the new extremal type (0,2) cheap: reusing its weights at threshold four gives minimum cost 6, attained only by two doubled pairs, and a bound far from sharp. The obstacle here is the fractional reweighting of unordered pairs -- singleton pairs weight 1/6, mixed pairs 5/12, double pairs 1 -- under which the three types (4,0), (2,1), (0,2) all cost exactly 1 and every four-agreement seed costs at least 1; distinct pairs still meet at only one seed. Sharpness needs a doubled-point family attaining this at every even length: points (2^i,4^i) over the rationals, seeds -1/(2^i+2^j), whose agreement fiber is exactly the two chosen points because the fiber equation factors as (x-2^i)(x-2^j)=0, and distinct index pairs give distinct seeds. This is not the rejected #4899 regime: that counted C(n,k+1) bad seeds against degree-<k codewords without joint correlated agreement at distinct polynomial sites; here codewords are constants only, pairs occur at most twice, the threshold is fixed at four, and the conclusion is a quadratic n^2/8 budget with equality fiber classification. Novelty checked 2027-01-02 across the whole track: 'agreements with constants' returns only merged #5192, and the quad-seed-budget slug is absent from the research tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5192",
+      "relationship": "Merged (+225): threshold-three constant-code seed budget 5|Z|+n<=n^2, sharp on fifteen sites, with limitation 'Threshold three and constant codes only. Sharp at one length and field.' This record closes that limitation at threshold four with the reweighted budget, n^2/8 bound, equality fiber classification and sharpness at every even length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4899",
+      "relationship": "Rejected, different regime: C(n,k+1) bad seeds against degree-<k codewords without joint correlated agreement. Here constants only, multiplicity at most two, fixed threshold four, quadratic budget."
+    },
+    {
+      "reference": "ArkLib upstream Code.agree (pinned ArkLib closure)",
+      "relationship": "Anchor for the singleton and double agreement counts."
+    }
+  ],
+  "research_direction": "Summit T5 small-field correlated agreement for dimension-one Reed-Solomon codes, constant-code seed budget frontier.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged #5192 past its verbatim threshold-three limitation. Parent pair weights make type (0,2) cheap at threshold four; fractional reweighting (1/6,5/12,1) over unordered singleton, mixed and double pairs balances (4,0), (2,1), (0,2) at equal cost. Sharpness by doubled rational points (2^i,4^i) with seeds -1/(2^i+2^j)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quad-seed-budget.json",
+    "reproduce": "Run pnp check on this submission; the Lean artifact compiles isolated with the declared imports under Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: pinned ArkLib Code.agree and the merged #5192 threshold-three budget. Ours: the threshold-four reweighting, equality fiber classification and every-even-length sharpness family."
+  },
+  "limitations": "Threshold four and constant codes only, with each pair occurring at most twice. Sharpness is attainment of the refined budget at every even length over the rationals; the exact maximum at odd length, thresholds above four, nonconstant codewords and any general MCA error formula are not claimed."
+}
