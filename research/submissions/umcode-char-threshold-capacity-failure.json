@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Sharp threshold k = ringChar F + 1 and exponential C(2m,m) blowup breaking um_lambda_le_capacity across all prime characteristics",
+  "claim": "For every field F of positive prime characteristic p = ringChar F > 0, every integer m >= 2, and every evaluation domain domain : Fin (2 * m) ↪ F, there exist witnesses k = (m - 1) * ringChar F + 1, s = 2 * k + 2, η = 1 / 3, δ = 1 - ρ * s / (s - 1 / η + 1) - η (where ρ = k / (s * n) and n = Fintype.card (Fin (2 * m)) = 2 * m), and bound = (s * (1 - ρ) + 1 - 1 / η) / (η * (s + 1 - 1 / η)) such that all non-characteristic hypotheses of ArkLib's ReedSolomon.Multiplicity.um_lambda_le_capacity hold (k <= s * n, 0 < η, 1 / η < s), δ = 2 / 3 - 1 / (4 * m), bound = 3 - 3 / (4 * m) < 3, the true list-size satisfies (Nat.choose (2 * m) m : ENNReal) <= (Code.Lambda (umCode domain k s) δ : ENNReal), and hence ENNReal.ofReal bound < (Code.Lambda (umCode domain k s) δ : ENNReal). At m = 2 this hits the sharp threshold k = ringChar F + 1 (C(4,2) = 6 > 21/8), and as m grows the list size blows up exponentially as C(2m,m) against a strictly bounded capacity claim of 3 - 3/(4m) < 3 across all prime characteristics.",
+  "novelty": "While pq-theory #3163 established exact iffs for FRS order and UM characteristic constraints and #3235 showed the order condition ord(omega) >= k cannot be dropped for frs_lambda_le_capacity (single concrete counterexample at ord 24 < k = 49 over F_193), no prior theorem proved a general all-characteristic refutation of um_lambda_le_capacity without its characteristic guard. PqTheoryUmCodeCharThreshold.result constructs an explicit Frobenius-composition family (X^m - ∏_{i ∈ T} (X - C(β_i))).comp (X^p) whose derivatives of all orders j >= 1 vanish identically, proving the exact sharp threshold k = ringChar F + 1 at m = 2 and exponential C(2m,m) list-size blowup versus a capacity bound strictly below 3 across every field of positive prime characteristic and every injective domain of size 2m.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "Establishes exact iffs for FRS order and UM characteristic hypotheses in Wave 2. This result complements #3163 by giving a general all-characteristic counterexample family showing um_lambda_le_capacity fails immediately at k = (m - 1) * ringChar F + 1 (k = ringChar F + 1 for m = 2) with exponential C(2m,m) list-size blowup."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3235",
+      "relationship": "Proves the order condition ord(omega) >= k cannot be dropped from frs_lambda_le_capacity via a concrete counterexample over F_193 (ord 24 < k = 49). Here we prove the analogous necessity for um_lambda_le_capacity across ALL positive prime characteristics simultaneously, with unbounded exponential separation C(2m,m) vs 3 - 3/(4m)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines ReedSolomon.Multiplicity.umCode and umEvalOnPoints, and states the capacity list-decodability bound um_lambda_le_capacity whose characteristic hypothesis this theorem proves is sharp and indispensable."
+    }
+  ],
+  "research_direction": "T5.2: Sharp characteristic thresholds and impossibility frontiers for univariate-multiplicity (umCode) list decodability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Frobenius composition g(X^p) kills all derivatives of order j >= 1 in characteristic p = ringChar F, collapsing univariate-multiplicity jet distance to ordinary Hamming distance on distinct Frobenius images β_i = (domain i)^p and yielding C(2m,m) distinct codewords within relative distance 1/2 <= δ while the capacity bound stays strictly below 3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/umcode-char-threshold-capacity-failure.json",
+    "reproduce": "Verify PqTheoryUmCodeCharThreshold.result with the pq-theory Policy v7 Lean 4.36.0 verifier against policy SHA 35337bf53ade61ccc7e6b1667cd6d2b66e974588c2bbdf0c4485955477daecad. Locally compiled with Lean 4.36.0 (--trust=0 -Dprofiler=true) against ArkLib@08dd9464 and Mathlib@fc4f59e5: 0 errors, 0 warnings, 0 _private.* declarations, 0 *.splitter, 0 *.eq_*, 0 unsafe/partial, levelParams=[], single existential statement (RESULT_TYPE_SEXPR_BYTES=18415), axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and proved PqTheoryUmCodeCharThreshold.result as a single top-level existential statement with zero self-definitions, zero decide, zero _private.* declarations, and standard axioms only."
+  },
+  "limitations": "Applies to fields of positive prime characteristic p = ringChar F > 0 (in characteristic 0, derivatives do not vanish identically under composition with X^p). Does not construct a counterexample for k <= ringChar F or modify ArkLib. Uses m >= 2 so that C(2m,m) >= 6 > 3."
+}
