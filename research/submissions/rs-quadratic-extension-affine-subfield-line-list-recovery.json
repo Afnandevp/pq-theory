@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "One puncture or one miss raises the exact Reed-Solomon affine line list maximum from q to q^2",
+  "claim": "Let F be a quadratic extension of a finite field K of size q > 2. Fix an embedding x of n sites into F and a natural number e with q^2 + 4e <= n + q + 1. For arbitrary tables a and b over F, let L(a,b) consist of the words in ReedSolomon.code x q that miss the set {a(i) + t b(i) : t in K} at at most e sites. Put r = 1 if n = q^2 and e = 0, and r = 2 otherwise. For every a and b, the K-span of all pairwise differences of words in L(a,b) has dimension at most r. For each fixed x and e, the greatest cardinality of L(a,b) over all tables is exactly q^r.",
+  "novelty": "The lists need not come from codewords, and distinct candidates may miss different sites. At n = q^2 - q - 1 and e = 0 even the width-q pair count has negative denominator n^2 - nq(q-1). If three independent differences survive, remove the misses of their four defining words. On the remaining sites count zeros of u and v - t u for t in K. A shared zero forces equality, so every nonzero word has either zero or q-1 zeros. A pair with no shared zero then forces q-1 to divide q(q-1)-1. For attainment, the polynomials c + c^q (X-p)^(q-1) fit the lines in direction 1/(x-p) away from p by the quadratic trace identity. This works for every eligible embedding outside the full, error-free case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5a703e99f8aab82b264f66a50a110f9ac238328b/research/submissions/t5-rs-prime-field-line-list-exact-maximum-every-prime.json#L5-L7",
+      "relationship": "Bounds prime-field lines through two codewords at length pd with no misses for degree at most d. Here directions and offsets are arbitrary, q may be a prime power, and the exact maximum holds on each fixed domain in the stated range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6c756f2ff7c1ac6f9acbf71c8cb7f196e9c63501/research/submissions/t5-frs-noisy-binary-list-recovery-exact.json#L5-L7",
+      "relationship": "Gives exact noisy two-choice recovery for folded Reed-Solomon blocks via distinguishing coordinates. Here each site has up to q choices in an ordinary Reed-Solomon code and the rank is over K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1eb1ededb743ed5002fcac2162cf158029f50ae2/research/submissions/quad-list-ceiling.json#L5-L7",
+      "relationship": "Bounds the length admitting four solutions for two choices without misses in characteristic other than two. It does not treat width q > 2 or the maximum on each domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/818f244ea4b2169de89bf532d540bf2d91774aa6/research/submissions/rs-line-list-recovery-one-miss-exact.json#L5-L7",
+      "relationship": "Studies arbitrary bounded lists with at most one miss for degree-one codewords only, not degree below q over quadratic extensions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/672b0b8dea1d6a707ab13aaeffe01d9157de7360/reports/pr-3214-ed8dfcd4847e-c4ff416ba2ba.json",
+      "relationship": "Establishes the full-domain size-q case for lists along one fixed trace-kernel direction. It does not cover arbitrary directions, punctures, misses, or the affine rank bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/AgreementHypergraph.lean#L267-L315",
+      "relationship": "Supplies a basis of differences from a common list member, which limits the discarded sites to the union of at most four miss sets."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/LineDecoding.lean#L274-L303",
+      "relationship": "Provides one vector nonzero on fewer than q active sites. The pencil count proves activity and makes a pair with disjoint zero sets decisive."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/FieldTheory/Finite/TracePolynomial.lean#L58-L96",
+      "relationship": "Evaluates trace polynomials. Shifting by p and removing the linear factor gives degree below q and retains the parameter c at p."
+    }
+  ],
+  "research_direction": "Summit T5.2: Exact list-size bounds for Reed-Solomon recovery from affine subfield lines beyond the Johnson regime",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L65-L68",
+        "title": "Reed-Solomon code definition",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the Reed-Solomon evaluation code parameterized by domain embedding and degree bound.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L534-L543",
+        "title": "Reed-Solomon agreement uniqueness",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Proves equality of two Reed-Solomon codewords agreeing on at least the message dimension many sites.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Combined the classical divisibility obstruction for maximal arcs with a shifted trace family to determine the noisy affine rank bound and exact list maximum. Neither the finite geometry obstruction nor the trace formula is claimed as new."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quadratic-extension-affine-subfield-line-list-recovery.json",
+    "reproduce": "Run pnp check research/submissions/rs-quadratic-extension-affine-subfield-line-list-recovery.json --lean with ArkLib 08dd9464aa25b80202f3877103676d59f24aa013 and Lean 4.36.0. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Developed the common-site rank argument, shifted trace witnesses and Lean proof with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The degree bound is strictly below q and the extension degree is two. The lines may degenerate to singletons when b(i) = 0. This is a maximum over tables, not the size of every list. It does not address unstructured width-q lists, ordinary single-centre decoding or optimality of the length condition."
+}
