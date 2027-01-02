@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact q/4 pairwise agreement overlap and distinctness for binary trace quotients",
+  "claim": "Proves on ReedSolomon.Binary.binaryTraceQuotient (ArkLib.Data.CodingTheory.ReedSolomon.Binary.TraceAgreement, 0 prior hits) over every finite field F of size 2^m: (1) for any two distinct nonzero parameters s1 != s2, the exact joint agreement count where both binaryTraceQuotient m s1 and binaryTraceQuotient m s2 agree with their respective power-plus-reciprocal words equals |F| / 4 (exact two-way trace-fiber orthogonality via injectivity of Frobenius squaring); and (2) all |F| - 1 nonzero parameters yield pairwise distinct agreement sets.",
+  "novelty": "First proof of exact pairwise q/4 trace-quotient agreement orthogonality and distinctness of all q - 1 agreement sets on ArkLib's Binary.TraceAgreement module (0 hits in evidence/index.json).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceAgreement.lean",
+      "relationship": "Proves single-parameter agreement count |F|/2; we prove exact pairwise overlap |F|/4 and distinctness across all distinct nonzero parameters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs (0 hits on TraceAgreement)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/Polynomial/BinaryTraceQuotient.lean",
+      "relationship": "Defines binaryTraceQuotient and binaryTraceTopDegree."
+    }
+  ],
+  "research_direction": "Summit T5: Binary-field Reed-Solomon trace-quotient agreement structure for proximity gaps.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceAgreement.lean",
+        "title": "ArkLib TraceAgreement.lean",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Defines binaryTraceQuotient_agreement_iff and binaryTraceQuotient_agreement_card.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves surjectivity of x ↦ (Tr(u*x), Tr(v*x)) for distinct nonzero u != v in char 2, establishes equal fiber cardinalities q/4 via translation bijection, and combines with Frobenius injectivity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-trace-quotient-pairwise-orthogonality.json",
+    "reproduce": "open-agent check research/submissions/binary-trace-quotient-pairwise-orthogonality.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtBinaryTraceOrthogonality.result establishing exact q/4 orthogonality and agreement-set distinctness for binaryTraceQuotient."
+  },
+  "limitations": "Covers finite fields of characteristic 2 with card F = 2^m and nonzero distinct parameters s1 != s2."
+}
