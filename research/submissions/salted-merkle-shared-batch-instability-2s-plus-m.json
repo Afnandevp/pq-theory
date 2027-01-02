@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Sharp shared-half-fiber instability bound (2s+m)/|Y| for m-tuple SaltedMerkle extraction",
+  "claim": "Generalizes the singleton-tuple bound card_onlineLabel_changes_le (2s + 1) in Salted.Instability to arbitrary m-tuple extraction batches tics : Fin m -> TpIC k Y: (1) proves that because halfPreimages enc D is shared across all m tuples, at most 2 * D.size + m fresh answers change the joint m-tuple onlineLabel; (2) lifts this to Database.instability <= min(1, (2s + m) / |Y|) at truncation level s + 1; and (3) proves strict sharpening 2s + m < m * (2s + 1) over the naive union bound for all m >= 2, s >= 1.",
+  "novelty": "Eliminates the factor-of-m blowup on the 2 * D.size halfPreimages term in multi-tuple salted Merkle instability by proving the exact shared-set inclusion S = halfPreimages(D) union biUnion(tupleRootsAt).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean",
+      "relationship": "Provides singleton-tuple card_onlineLabel_changes_le and instability_onlineLabel_le; this generalizes to arbitrary m-tuple batches with the sharp 2s+m bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing PRs proving the shared-half-fiber 2s+m m-tuple instability bound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Follows CDHZ25 Lemma 8.8 online instability for multi-tuple extraction."
+    }
+  ],
+  "research_direction": "Summit T1: Multi-tuple salted Merkle extraction instability bounds in the compressed-oracle model (CDHZ25 Lemma 8.8).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean",
+        "title": "VCVio Salted/Instability.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines SaltedMerkle.onlineLabel, halfPreimages, and multiExtract_update_eq.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Unions the shared halfPreimages(D) set with the per-tuple root finsets of cardinality at most 1 each, avoiding the naive m*(2s+1) union bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-shared-batch-instability-2s-plus-m.json",
+    "reproduce": "open-agent check research/submissions/salted-merkle-shared-batch-instability-2s-plus-m.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4a07Ab8c3aC2422b0C9d2b05ec9a73A66e206F72",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtSaltedBatchInstability.result establishing the sharp (2s+m)/|Y| batch instability bound for SaltedMerkle."
+  },
+  "limitations": "Covers arbitrary finite m-tuple batches at one selected oracle j."
+}
